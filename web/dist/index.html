@@ -1543,7 +1543,7 @@
         <div class="header">
             <div class="header-left">
                 <h1>📈 A股涨停监控系统</h1>
-                <p class="subtitle">实时监控全市场 · 智能识别涨停潜力股</p>
+                <p class="subtitle">监控百度热搜A股 · AI评分辅助筛选</p>
             </div>
             <div class="header-right">
                 <div class="market-time">
@@ -1735,16 +1735,25 @@
                 <div class="guide-content">
                     <div class="guide-section">
                         <h3>系统用途</h3>
-                        <p>本系统用于盘中监控 A 股市场异动，识别涨停潜力股，并展示系统定时生成的个股 AI 分析与大盘分析结果。</p>
+                        <p>本系统用于盘中监控百度热股榜热搜 A 股，结合实时行情、百度舆情、主力资金流向和 AI 评分辅助筛选观察标的。</p>
                     </div>
                     <div class="guide-section">
                         <h3>页面怎么看</h3>
                         <ol class="guide-list">
-                            <li>顶部状态卡可查看监控股票数、预警数、已涨停数、紧急预警数和在线用户数。</li>
+                            <li>顶部状态卡可查看当前候选股票数、预警数、已涨停数、紧急预警数和在线用户数。</li>
                             <li>大盘分析卡会展示系统最新的大盘分析摘要，点击“查看详情”可进入完整历史页面。</li>
-                            <li>下方支持按预警等级筛选，也支持搜索股票代码或名称快速定位目标股票。</li>
-                            <li>预警表中点击“详情”可查看个股实时数据和系统已缓存的 AI 分析结果。</li>
+                            <li>预警列表优先来自百度热股榜热搜 A 股，并保留股价、涨跌幅、量比、换手率、成交额、行业标签和综合热度等字段。</li>
+                            <li>下方支持按预警等级筛选，也支持搜索股票代码、名称或热搜行业标签快速定位目标股票。</li>
+                            <li>点击“详情”可查看个股实时数据、AI 分析、最近一周百度舆情和主力资金流向。</li>
                         </ol>
+                    </div>
+                    <div class="guide-section">
+                        <h3>新增数据说明</h3>
+                        <ul class="guide-list">
+                            <li>百度热搜：系统会按扫描间隔获取百度热股榜热搜 A 股；如果榜单数量变化，监控数量会同步变化。</li>
+                            <li>舆情：优先使用百度股票资讯页已标注的利好、利空、中性新闻，默认只统计最近 1 周。</li>
+                            <li>主力资金：详情页会单独展示最近一天主力净流入、主力净占比、最近一周逐日明细、汇总和流入/流出天数。</li>
+                        </ul>
                     </div>
                     <div class="guide-section">
                         <h3>预警等级说明</h3>
@@ -1752,20 +1761,21 @@
                             <li>涨停：已封板或非常接近涨停。</li>
                             <li>紧急：强势冲板，值得优先关注。</li>
                             <li>预警：趋势较强，可能继续冲高。</li>
-                            <li>关注：进入观察名单，可结合量能和题材持续跟踪。</li>
+                            <li>关注：百度热搜榜内进入观察名单，可结合舆情、热度和主力资金持续跟踪。</li>
                         </ul>
                     </div>
                     <div class="guide-section">
                         <h3>使用建议</h3>
                         <ul class="guide-list">
-                            <li>优先结合涨幅、量比、成交额、距离涨停幅度等指标综合判断。</li>
+                            <li>优先结合百度热度、涨幅、量比、成交额、距离涨停幅度和主力资金方向综合判断。</li>
+                            <li>主力资金流向是独立参考项，尤其关注最近一天是否由净流出转为净流入。</li>
                             <li>AI 分析和大盘分析均为系统定时更新，页面不提供手动触发分析。</li>
                             <li>非交易时段系统默认停止实时抓取与 AI 更新，页面展示以上一次有效结果为准。</li>
                             <li>可根据自己的交易习惯开启或关闭声音提醒与弹窗通知。</li>
                         </ul>
                     </div>
                     <div class="guide-section guide-note">
-                        <p>股市有风险，投资需谨慎。QQ交流群：163918022</p>
+                        <p>股市有风险，投资需谨慎。第三方行情、舆情和资金流接口可能延迟或失败。QQ交流群：163918022</p>
                     </div>
                     <div class="guide-footer">
                         <label class="guide-checkbox">
@@ -1807,7 +1817,7 @@
         let toastEnabled = false;
         let previousAlertCodes = new Set();
         let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-        const usageGuideStorageKey = 'hideUsageGuide';
+        const usageGuideStorageKey = 'hideUsageGuideHotSectorV2';
         let currentDataMeta = {};
         const runtime = window.StockMonitorRuntime || {
             apiUrl: path => path,
@@ -1895,7 +1905,17 @@
             notice.classList.toggle('show', Boolean(hint));
 
             if (stockScopeHint) {
-                stockScopeHint.textContent = currentDataMeta.monitor_scope_text || '监控全部股票';
+                if (currentDataMeta.hot_sector_filter === 'baidu_hot_search') {
+                    const candidateCount = Number(currentDataMeta.hot_sector_candidates || currentDataMeta.stock_count || 0);
+                    stockScopeHint.textContent = `百度热搜A股 / 本轮监控${candidateCount}只`;
+                } else if (currentDataMeta.hot_sector_filter === 'enabled') {
+                    const sectorCount = Number(currentDataMeta.hot_sector_count || 0);
+                    const stockPoolCount = Number(currentDataMeta.hot_sector_stock_count || 0);
+                    const candidateCount = Number(currentDataMeta.hot_sector_candidates || currentDataMeta.stock_count || 0);
+                    stockScopeHint.textContent = `热门板块${sectorCount}个 / 股票池${stockPoolCount}只 / 本轮扫描${candidateCount}只`;
+                } else {
+                    stockScopeHint.textContent = currentDataMeta.monitor_scope_text || '监控全部股票';
+                }
             }
 
             if (refreshHint) {
@@ -2266,7 +2286,7 @@
             document.getElementById('count2').textContent = counts[2];
             document.getElementById('count3').textContent = counts[3];
             document.getElementById('count4').textContent = counts[4];
-            document.getElementById('urgentCount').textContent = counts[3] + counts[4];
+            document.getElementById('urgentCount').textContent = counts[3];
         }
 
         // 过滤级别
@@ -2434,6 +2454,9 @@
                 const limitPrice = alert.limit_price ? safeFixed(alert.limit_price, 2) : '-';
                 const stockQuoteUrl = getStockQuoteUrl(safeCode);
                 const stockAnalysisUrl = getStockAnalysisUrl(safeCode);
+                const hotSectorText = Array.isArray(alert.hot_sector_names) && alert.hot_sector_names.length
+                    ? alert.hot_sector_names.slice(0, 2).join(' / ')
+                    : '';
 
                 // AI评分显示
                 let aiScoreDisplay = '-';
@@ -2469,6 +2492,7 @@
                                 <div>
                                     <div class="stock-name"><a class="stock-link" href="${safeText(stockQuoteUrl)}" target="_blank" rel="noopener noreferrer">${safeName}</a></div>
                                     <div class="stock-code"><a class="stock-link" href="${safeText(stockAnalysisUrl)}" target="_blank" rel="noopener noreferrer">${safeText(safeCode, '-')}</a></div>
+                                    ${hotSectorText ? `<div class="stock-code">${safeText(hotSectorText)}</div>` : ''}
                                 </div>
                             </div>
                         </td>
@@ -2769,6 +2793,12 @@
             const industryRank = data.industry_rank || {};
             const sourceSentiment = data.source_sentiment || {};
             const sourceIndustryRank = data.source_industry_rank || {};
+            const sourceMainFundFlow = data.source_main_fund_flow || {};
+            const latestMainFundFlow = sourceMainFundFlow['最近一天'] || {};
+            const mainFundFlowTotalKey = Object.keys(sourceMainFundFlow).find(key => /^近\d+日主力净流入$/.test(key));
+            const mainFundFlowWeekDetails = Array.isArray(sourceMainFundFlow['最近一周明细'])
+                ? sourceMainFundFlow['最近一周明细']
+                : (Array.isArray(sourceMainFundFlow['历史明细']) ? sourceMainFundFlow['历史明细'] : []);
             const hasSourceSentiment = Object.keys(sourceSentiment).length > 0;
             const hasSourceIndustryRank = !!(
                 sourceIndustryRank && (
@@ -2777,6 +2807,7 @@
                     sourceIndustryRank.summary
                 )
             );
+            const hasSourceMainFundFlow = Object.keys(sourceMainFundFlow).length > 0;
             const industryRankScore = safePercentWidth(industryRank.score ?? sourceIndustryRank.rule_score ?? 0);
             const industryMetrics = Array.isArray(sourceIndustryRank.metrics)
                 ? sourceIndustryRank.metrics.filter(item => item && item.available).slice(0, 8)
@@ -2792,7 +2823,13 @@
                     <div class="ai-source-list">
                         <div class="ai-source-list-title">${safeText(title)}</div>
                         <ul>
-                            ${items.slice(0, 3).map(item => `<li>${safeText(item)}</li>`).join('')}
+                            ${items.slice(0, 3).map(item => {
+                                if (item && typeof item === 'object') {
+                                    const label = item['情绪'] ? `【${item['情绪']}】` : '';
+                                    return `<li>${safeText(label)}${safeText(item['标题'] || item['摘要'] || '-')}</li>`;
+                                }
+                                return `<li>${safeText(item)}</li>`;
+                            }).join('')}
                         </ul>
                     </div>
                 `;
@@ -2880,6 +2917,13 @@
                             ${safeText(industryRankScore)}分
                         </div>
                     </div>
+
+                    <div class="ai-score-card">
+                        <div class="ai-score-card-title">💎 主力资金</div>
+                        <div class="ai-detail-score-value ${latestMainFundFlow['主力净流入'] >= 0 ? 'high' : 'low'}">
+                            ${safeText(sourceMainFundFlow['主力趋势'] || '暂无')}
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 详细分析 -->
@@ -2953,6 +2997,53 @@
                         </div>
                     </div>
 
+                    <div class="ai-detail-score">
+                        <div class="ai-detail-score-header">
+                            <div class="ai-detail-score-title">💎 主力资金流向</div>
+                            <div class="ai-detail-score-value ${latestMainFundFlow['主力净流入'] >= 0 ? 'high' : 'low'}">
+                                ${safeText(sourceMainFundFlow['主力趋势'] || '暂无')}
+                            </div>
+                        </div>
+                        <div class="ai-source-summary">
+                            ${hasSourceMainFundFlow ? `
+                            <div class="ai-source-grid">
+                                <div class="ai-source-item">
+                                    <div class="label">最近日期</div>
+                                    <div class="value">${safeText(latestMainFundFlow['日期'], '-')}</div>
+                                </div>
+                                <div class="ai-source-item">
+                                    <div class="label">最近一天主力净流入</div>
+                                    <div class="value">${safeText(latestMainFundFlow['主力净流入'] ?? '-')}</div>
+                                </div>
+                                <div class="ai-source-item">
+                                    <div class="label">主力净占比</div>
+                                    <div class="value">${safeText(latestMainFundFlow['主力净流入占比'] ?? '-')}%</div>
+                                </div>
+                                <div class="ai-source-item">
+                                    <div class="label">${safeText(mainFundFlowTotalKey || '近N日主力净流入')}</div>
+                                    <div class="value">${safeText(mainFundFlowTotalKey ? sourceMainFundFlow[mainFundFlowTotalKey] : '-')}</div>
+                                </div>
+                                <div class="ai-source-item">
+                                    <div class="label">净流入/流出天数</div>
+                                    <div class="value">${safeText(sourceMainFundFlow['主力净流入天数'] ?? 0)} / ${safeText(sourceMainFundFlow['主力净流出天数'] ?? 0)}</div>
+                                </div>
+                                <div class="ai-source-item">
+                                    <div class="label">来源</div>
+                                    <div class="value">${safeText(sourceMainFundFlow['来源'], '-')}</div>
+                                </div>
+                            </div>
+                            ${mainFundFlowWeekDetails.length ? `
+                            <div class="ai-source-list">
+                                <div class="ai-source-list-title">最近一周逐日明细</div>
+                                <ul>
+                                    ${mainFundFlowWeekDetails.slice(-7).reverse().map(item => `<li>${safeText(item['日期'], '-')}：${safeText(item['方向'] || '平衡')}，涨跌幅 ${safeText(item['涨跌幅'] ?? '-')}%，主力净流入 ${safeText(item['主力净流入'] ?? '-')}，净占比 ${safeText(item['主力净流入占比'] ?? '-')}%，超大单 ${safeText(item['超大单净流入'] ?? '-')}，大单 ${safeText(item['大单净流入'] ?? '-')}</li>`).join('')}
+                                </ul>
+                            </div>
+                            ` : ''}
+                            ` : `<div class="ai-analysis-text">当前缓存结果尚未包含主力资金流向。系统下次定时分析时将自动更新。</div>`}
+                        </div>
+                    </div>
+
                     <!-- 舆情面详细 -->
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
@@ -2995,7 +3086,7 @@
                                     <div class="value">${safeText(sourceSentiment.hot_score ?? 0)}</div>
                                 </div>
                             </div>
-                            ${renderSentimentList('代表性新闻', sourceSentiment.latest_news)}
+                            ${renderSentimentList('代表性新闻', sourceSentiment.latest_news_items || sourceSentiment.latest_news)}
                             ${renderSentimentList('代表性公告', sourceSentiment.latest_announcements)}
                             ${renderSentimentList('代表性研报', sourceSentiment.latest_reports)}
                             ` : `<div class="ai-analysis-text">当前显示的是旧缓存结果，尚未包含原始舆情明细。系统下次定时分析时将自动更新。</div>`}
