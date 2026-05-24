@@ -116,6 +116,28 @@
             opacity: 0.5;
         }
 
+        .apk-download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #27ae60, #48dbfb);
+            color: #07111f;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(72, 219, 251, 0.22);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .apk-download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(72, 219, 251, 0.34);
+        }
+
         /* 状态卡片 */
         .status-cards {
             display: grid;
@@ -1369,6 +1391,12 @@
                 font-size: 0.95em;
             }
 
+            .apk-download-btn {
+                flex: 1 1 160px;
+                padding: 9px 10px;
+                font-size: 0.88em;
+            }
+
             .guide-trigger {
                 font-size: 0.85em;
             }
@@ -1559,6 +1587,13 @@
                 <button class="toggle-btn guide-trigger" onclick="openGuideModal()" title="使用说明">
                     📘 使用说明
                 </button>
+                <a class="apk-download-btn"
+                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.3/ChinaStockMonitor-v1.0.3.apk"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="下载安卓客户端 APK">
+                    📱 下载安卓客户端
+                </a>
                 <div class="connection-status disconnected" id="connectionStatus">
                     <span class="status-dot"></span>
                     <span id="statusText">连接中</span>
@@ -1750,7 +1785,7 @@
                     <div class="guide-section">
                         <h3>新增数据说明</h3>
                         <ul class="guide-list">
-                            <li>百度热搜：系统会按扫描间隔获取百度热股榜热搜 A 股；如果榜单数量变化，监控数量会同步变化。</li>
+                            <li>百度热搜：系统会按扫描间隔获取百度热股榜热搜 A 股；当天已进入热搜池的股票只增不减，下一交易日重新开始。</li>
                             <li>舆情：优先使用百度股票资讯页已标注的利好、利空、中性新闻，默认只统计最近 1 周。</li>
                             <li>主力资金：详情页会单独展示最近一天主力净流入、主力净占比、最近一周逐日明细、汇总和流入/流出天数。</li>
                         </ul>
