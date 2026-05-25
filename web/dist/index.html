@@ -2106,6 +2106,30 @@
             return safeNumber(value, fallback).toFixed(digits);
         }
 
+        function isQuoteChangeVerified(alert) {
+            return alert && alert.quote_change_verified !== false;
+        }
+
+        function formatQuoteChange(alert) {
+            if (!isQuoteChangeVerified(alert)) {
+                return {
+                    className: 'neutral',
+                    pctText: '--',
+                    amtText: '未核验',
+                    sign: ''
+                };
+            }
+            const changePct = safeNumber(alert.change_pct, 0);
+            const changeAmt = safeNumber(alert.change_amt, 0);
+            const sign = changePct >= 0 ? '+' : '';
+            return {
+                className: changePct >= 0 ? 'change-up' : 'change-down',
+                pctText: `${sign}${changePct.toFixed(2)}%`,
+                amtText: `${sign}${changeAmt.toFixed(2)}`,
+                sign
+            };
+        }
+
         function formatMainFundFlowSummary(summary) {
             if (!summary || typeof summary !== 'object') {
                 return {
@@ -2707,14 +2731,13 @@
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
                 const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
                 const changePct = safeNumber(alert.change_pct, 0);
-                const changeAmt = safeNumber(alert.change_amt, 0);
+                const quoteChange = formatQuoteChange(alert);
                 const distanceToLimit = safeNumber(alert.distance_to_limit, 0);
                 const score = safePercentWidth(alert.score);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
                 const turnoverRate = safeNumber(alert.turnover_rate, 0);
 
-                const changeClass = changePct >= 0 ? 'change-up' : 'change-down';
-                const changeSign = changePct >= 0 ? '+' : '';
+                const changeClass = quoteChange.className;
 
                 let distanceClass = 'distance-far';
                 if (distanceToLimit <= 1) distanceClass = 'distance-close';
@@ -2782,8 +2805,8 @@
                         <td class="price ${changeClass}">¥${safeFixed(alert.price, 2)}</td>
                         <td>
                             <div class="change-cell ${changeClass}">
-                                <span class="change-pct">${changeSign}${changePct.toFixed(2)}%</span>
-                                <span class="change-amt">${changeSign}${changeAmt.toFixed(2)}</span>
+                                <span class="change-pct">${safeText(quoteChange.pctText)}</span>
+                                <span class="change-amt">${safeText(quoteChange.amtText)}</span>
                             </div>
                         </td>
                         <td class="distance ${distanceClass}">${distanceToLimit.toFixed(2)}%</td>
@@ -2835,13 +2858,12 @@
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
                 const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
                 const changePct = safeNumber(alert.change_pct, 0);
-                const changeAmt = safeNumber(alert.change_amt, 0);
+                const quoteChange = formatQuoteChange(alert);
                 const distanceToLimit = safeNumber(alert.distance_to_limit, 0);
                 const score = safeNumber(alert.score, 0);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
                 const turnoverRate = safeNumber(alert.turnover_rate, 0);
-                const changeClass = changePct >= 0 ? 'change-up' : 'change-down';
-                const changeSign = changePct >= 0 ? '+' : '';
+                const changeClass = quoteChange.className;
                 const icon = getStockIcon(safeCode);
                 const isFavorite = favorites.includes(safeCode);
                 const stockQuoteUrl = getStockQuoteUrl(safeCode);
@@ -2862,7 +2884,7 @@
                             </div>
                             <div class="mobile-card-price ${changeClass}">
                                 ¥${safeFixed(alert.price, 2)}
-                                <div class="mobile-card-change">${changeSign}${changePct.toFixed(2)}%</div>
+                                <div class="mobile-card-change">${safeText(quoteChange.pctText)}</div>
                             </div>
                         </div>
                         <div class="mobile-card-grid">
@@ -3014,9 +3036,8 @@
             currentStockName = rawName;
             document.getElementById('modalTitle').textContent = `${rawName || '-'} (${safeCode || '-'})`;
             if (alert) {
-                const changePct = safeNumber(alert.change_pct, 0);
-                const changeClass = changePct >= 0 ? 'change-up' : 'change-down';
-                const changeSign = changePct >= 0 ? '+' : '';
+                const quoteChange = formatQuoteChange(alert);
+                const changeClass = quoteChange.className;
 
                 document.getElementById('stockDetailHeader').innerHTML = `
                     <div class="stock-detail-info">
@@ -3025,7 +3046,7 @@
                     </div>
                     <div class="stock-detail-price">
                         <div class="price ${changeClass}">¥${safeFixed(alert.price, 2)}</div>
-                        <div class="change ${changeClass}">${changeSign}${changePct.toFixed(2)}%</div>
+                        <div class="change ${changeClass}">${safeText(quoteChange.pctText)}</div>
                     </div>
                 `;
             }
