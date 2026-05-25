@@ -2,8 +2,6 @@ package com.chinastock.monitor;
 
 import android.os.Bundle;
 
-import androidx.activity.OnBackPressedCallback;
-
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -14,18 +12,15 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+    }
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (bridge != null && bridge.getWebView() != null && bridge.getWebView().canGoBack()) {
-                    bridge.getWebView().goBack();
-                } else {
-                    setEnabled(false);
-                    MainActivity.this.getOnBackPressedDispatcher().onBackPressed();
-                }
-            }
-        });
+    @Override
+    public void onBackPressed() {
+        if (bridge != null && bridge.getWebView() != null && bridge.getWebView().canGoBack()) {
+            bridge.getWebView().goBack();
+            return;
+        }
+        super.onBackPressed();
     }
 
     @Override
