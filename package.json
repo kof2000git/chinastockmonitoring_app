@@ -1,6 +1,6 @@
 {
   "name": "china-stock-monitor-android-client",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": false,
   "description": "A股涨停监控系统 Android 客户端（Capacitor WebView Shell）",
   "scripts": {
