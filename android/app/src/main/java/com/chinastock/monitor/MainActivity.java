@@ -40,7 +40,7 @@ public class MainActivity extends BridgeActivity {
                 float dx = event.getX() - touchStartX;
                 float dy = event.getY() - touchStartY;
                 long dt = event.getEventTime() - touchStartTime;
-                if (touchStartX <= 48f && dx > 140f && Math.abs(dy) < 90f && dt < 500L) {
+                if (Math.abs(dx) > 110f && Math.abs(dx) > Math.abs(dy) * 1.8f && Math.abs(dy) < 90f && dt < 700L) {
                     if (bridge != null && bridge.getWebView() != null && bridge.getWebView().canGoBack()) {
                         bridge.getWebView().goBack();
                         return true;

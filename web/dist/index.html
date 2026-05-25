@@ -1328,6 +1328,10 @@
             line-height: 1.5;
         }
 
+        .stock-modal-content {
+            margin-top: 25px;
+        }
+
         /* AI加载状态 */
         .ai-loading {
             text-align: center;
@@ -1538,9 +1542,24 @@
 
             .modal {
                 width: 100%;
-                max-height: 92vh;
+                max-height: 96vh;
                 margin: auto 0 0;
-                border-radius: 22px 22px 0 0;
+                border-radius: 16px 16px 0 0;
+            }
+
+            .modal-header {
+                padding: 12px 14px;
+            }
+
+            .modal-header h2 {
+                font-size: 1.05em;
+                line-height: 1.2;
+            }
+
+            .modal-close {
+                width: 32px;
+                height: 32px;
+                font-size: 1.35em;
             }
 
             .modal-overlay {
@@ -1548,21 +1567,181 @@
             }
 
             .modal-body {
-                padding: 18px;
+                padding: 10px;
             }
 
             .ai-score-cards {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
             }
 
             .stock-detail-header {
-                flex-direction: column;
-                text-align: center;
-                gap: 15px;
+                margin-bottom: 10px;
+                padding: 10px;
+                border-radius: 10px;
+                gap: 8px;
+            }
+
+            .stock-detail-info h3 {
+                font-size: 1.12em;
+                margin-bottom: 2px;
+            }
+
+            .stock-detail-info .code {
+                font-size: 0.76em;
             }
 
             .stock-detail-price {
-                text-align: center;
+                text-align: right;
+            }
+
+            .stock-detail-price .price {
+                font-size: 1.22em;
+            }
+
+            .stock-detail-price .change {
+                font-size: 0.82em;
+            }
+
+            .ai-analysis-section {
+                margin-top: 10px;
+            }
+
+            .ai-section-header {
+                margin-bottom: 8px;
+            }
+
+            .ai-section-header h4 {
+                font-size: 0.98em;
+                gap: 6px;
+            }
+
+            .ai-score-card {
+                border-radius: 9px;
+                padding: 8px 6px;
+                min-width: 0;
+            }
+
+            .ai-score-card-title {
+                font-size: 0.66em;
+                margin-bottom: 5px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .ai-score-value {
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .ai-score-circle {
+                width: 46px;
+                height: 46px;
+            }
+
+            .ai-score-circle .score {
+                font-size: 1.05em;
+            }
+
+            .ai-score-circle .label {
+                font-size: 0.56em;
+            }
+
+            .ai-recommendation {
+                padding: 4px 7px;
+                border-radius: 999px;
+                font-size: 0.72em;
+            }
+
+            .ai-detail-score-value {
+                font-size: 0.98em;
+            }
+
+            .stock-modal-content {
+                margin-top: 10px !important;
+            }
+
+            .ai-detail-score {
+                border-radius: 10px;
+                padding: 9px;
+                margin-top: 8px;
+            }
+
+            .ai-detail-score-header {
+                margin-bottom: 7px;
+                gap: 8px;
+            }
+
+            .ai-detail-score-title {
+                gap: 6px;
+                font-size: 0.86em;
+            }
+
+            .ai-progress-bar {
+                height: 5px;
+                margin-bottom: 7px;
+            }
+
+            .ai-analysis-text {
+                font-size: 0.82em;
+                line-height: 1.45;
+            }
+
+            .ai-source-summary {
+                border-radius: 9px;
+                padding: 8px;
+                margin-top: 8px;
+            }
+
+            .ai-source-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .ai-source-item {
+                border-radius: 7px;
+                padding: 7px;
+            }
+
+            .ai-source-item .label {
+                font-size: 0.68em;
+                margin-bottom: 2px;
+            }
+
+            .ai-source-item .value {
+                font-size: 0.8em;
+                line-height: 1.25;
+            }
+
+            .ai-source-list {
+                margin-top: 6px;
+            }
+
+            .ai-source-list-title {
+                font-size: 0.78em;
+                margin-bottom: 4px;
+            }
+
+            .ai-source-list ul {
+                padding-left: 14px;
+            }
+
+            .ai-source-list li {
+                margin-bottom: 4px;
+                line-height: 1.35;
+                font-size: 0.78em;
+            }
+
+            .ai-loading {
+                padding: 20px 10px;
+            }
+
+            .ai-loading .spinner {
+                width: 34px;
+                height: 34px;
+                margin-bottom: 10px;
             }
 
             .mobile-bottom-nav {
@@ -1625,7 +1804,7 @@
                     📘 使用说明
                 </button>
                 <a class="apk-download-btn"
-                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.4/ChinaStockMonitor-v1.0.4.apk"
+                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.5/ChinaStockMonitor-v1.0.5.apk"
                    target="_blank"
                    rel="noopener noreferrer"
                    title="下载安卓客户端 APK">
@@ -2081,6 +2260,7 @@
             fetchStatistics();
             connectWebSocket();
             loadMarketSummary();  // 加载大盘分析摘要
+            installAppSwipeBackGesture();
 
             // HTTP 轮询已移除，由 WebSocket 推送驱动实时更新
             // 仅保留一个低频兆底定时器，防止 WebSocket 断开后数据完全停滞
@@ -2765,6 +2945,61 @@
             openGuideModal();
         }
 
+        function handleAppSwipeBack() {
+            if (document.getElementById('stockModal').classList.contains('active')) {
+                closeModal();
+                return true;
+            }
+            if (document.getElementById('guideModal').classList.contains('active')) {
+                closeGuideModal();
+                return true;
+            }
+            if (window.history.length > 1) {
+                window.history.back();
+                return true;
+            }
+            return false;
+        }
+
+        function installAppSwipeBackGesture() {
+            if (!runtime.isNativeApp || !runtime.isNativeApp()) {
+                return;
+            }
+
+            let startX = 0;
+            let startY = 0;
+            let startTime = 0;
+
+            document.addEventListener('touchstart', function(e) {
+                if (!e.touches || e.touches.length !== 1) {
+                    return;
+                }
+                const touch = e.touches[0];
+                startX = touch.clientX;
+                startY = touch.clientY;
+                startTime = Date.now();
+            }, { passive: true });
+
+            document.addEventListener('touchend', function(e) {
+                if (!e.changedTouches || e.changedTouches.length !== 1) {
+                    return;
+                }
+                const target = e.target;
+                if (target && target.closest && target.closest('input, textarea, select, button, a, .level-tabs, .table-scroll')) {
+                    return;
+                }
+                const touch = e.changedTouches[0];
+                const dx = touch.clientX - startX;
+                const dy = touch.clientY - startY;
+                const elapsed = Date.now() - startTime;
+                if (Math.abs(dx) >= 90 && Math.abs(dx) > Math.abs(dy) * 1.8 && Math.abs(dy) <= 70 && elapsed <= 700) {
+                    if (handleAppSwipeBack()) {
+                        e.preventDefault();
+                    }
+                }
+            }, { passive: false });
+        }
+
         // 显示股票详情
         function showStockDetail(code) {
             const safeCode = safeStockCode(code);
@@ -3034,7 +3269,7 @@
                 </div>
 
                 <!-- 详细分析 -->
-                <div style="margin-top: 25px;">
+                <div class="stock-modal-content">
                     <!-- 技术面详细 -->
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
