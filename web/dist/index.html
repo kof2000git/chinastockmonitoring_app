@@ -556,15 +556,6 @@
             min-width: 40px;
         }
 
-        /* 距涨停 */
-        .distance {
-            font-weight: 600;
-        }
-
-        .distance-close { color: #e74c3c; }
-        .distance-medium { color: #f39c12; }
-        .distance-far { color: #27ae60; }
-
         /* 指标 */
         .indicator {
             display: flex;
@@ -630,72 +621,72 @@
         .mobile-alert-card {
             background: rgba(255,255,255,0.06);
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 10px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
         }
 
         .mobile-card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 8px;
+            gap: 6px;
+            margin-bottom: 6px;
         }
 
         .mobile-card-title {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             min-width: 0;
         }
 
         .mobile-card-name {
             font-weight: 700;
-            font-size: 0.98em;
+            font-size: 0.94em;
         }
 
         .mobile-card-code {
             color: #9aa4bf;
-            font-size: 0.76em;
-            margin-top: 2px;
+            font-size: 0.72em;
+            margin-top: 1px;
         }
 
         .mobile-card-price {
             text-align: right;
             font-weight: 700;
-            font-size: 1.02em;
+            font-size: 0.96em;
         }
 
         .mobile-card-change {
-            margin-top: 2px;
-            font-size: 0.82em;
+            margin-top: 1px;
+            font-size: 0.76em;
         }
 
         .mobile-card-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 8px;
+            gap: 5px;
+            margin-bottom: 6px;
         }
 
         .mobile-card-metric {
             background: rgba(0,0,0,0.22);
-            border-radius: 8px;
-            padding: 6px 5px;
+            border-radius: 6px;
+            padding: 5px 4px;
             text-align: center;
             min-width: 0;
         }
 
         .mobile-card-metric .label {
             color: #8c94aa;
-            font-size: 0.66em;
-            margin-bottom: 2px;
+            font-size: 0.62em;
+            margin-bottom: 1px;
         }
 
         .mobile-card-metric .value {
             font-weight: 700;
-            font-size: 0.8em;
+            font-size: 0.76em;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -705,9 +696,9 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.76em;
+            font-size: 0.72em;
             font-weight: 700;
-            padding: 4px 8px;
+            padding: 3px 7px;
             border-radius: 999px;
             background: rgba(255,255,255,0.08);
             color: #9aa4bf;
@@ -727,22 +718,22 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .mobile-card-actions {
             display: flex;
-            gap: 6px;
+            gap: 5px;
         }
 
         .mobile-card-action {
             border: none;
             border-radius: 999px;
-            padding: 6px 10px;
+            padding: 5px 8px;
             background: rgba(72,219,251,0.18);
             color: #fff;
             font-weight: 600;
-            font-size: 0.82em;
+            font-size: 0.78em;
         }
 
         .mobile-empty-card {
@@ -1804,7 +1795,7 @@
                     📘 使用说明
                 </button>
                 <a class="apk-download-btn"
-                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.7/ChinaStockMonitor-v1.0.7.apk"
+                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.8/ChinaStockMonitor-v1.0.8.apk"
                    target="_blank"
                    rel="noopener noreferrer"
                    title="下载安卓客户端 APK">
@@ -1891,7 +1882,6 @@
                 <option value="score">按评分排序</option>
                 <option value="ai_score">按AI评分排序</option>
                 <option value="change_pct">按涨幅排序</option>
-                <option value="distance">按距涨停排序</option>
                 <option value="volume_ratio">按量比排序</option>
                 <option value="turnover_rate">按换手率排序</option>
             </select>
@@ -1907,8 +1897,6 @@
                             <th>股票</th>
                             <th>现价</th>
                             <th>涨跌</th>
-                            <th>距涨停</th>
-                            <th>涨停价</th>
                             <th>评分</th>
                             <th>AI评分</th>
                             <th>级别</th>
@@ -1921,7 +1909,7 @@
                     </thead>
                     <tbody id="alertTable">
                         <tr>
-                            <td colspan="15" class="no-data">
+                            <td colspan="13" class="no-data">
                                 <span style="font-size: 3em;">📊</span><br><br>
                                 正在加载数据...
                             </td>
@@ -1991,7 +1979,7 @@
                     <div class="guide-section">
                         <h3>页面怎么看</h3>
                         <ol class="guide-list">
-                            <li>顶部状态卡可查看当前候选股票数、预警数、已涨停数、紧急预警数和在线用户数。</li>
+                            <li>顶部状态卡可查看当前候选股票数、预警数、涨停数、紧急关注数和在线用户数。</li>
                             <li>大盘分析卡会展示系统最新的大盘分析摘要，点击“查看详情”可进入完整历史页面。</li>
                             <li>预警列表优先来自百度热股榜热搜 A 股，并保留股价、涨跌幅、量比、换手率、成交额、行业标签和综合热度等字段。</li>
                             <li>下方支持按预警等级筛选，也支持搜索股票代码、名称或热搜行业标签快速定位目标股票。</li>
@@ -2007,18 +1995,18 @@
                         </ul>
                     </div>
                     <div class="guide-section">
-                        <h3>预警等级说明</h3>
+                        <h3>关注等级说明</h3>
                         <ul class="guide-list">
-                            <li>涨停：已封板或非常接近涨停。</li>
-                            <li>紧急：强势冲板，值得优先关注。</li>
-                            <li>预警：趋势较强，可能继续冲高。</li>
+                            <li>涨停：热搜股中当日已涨停。</li>
+                            <li>紧急：热度、涨幅、量能或资金方向较强，值得优先查看。</li>
+                            <li>预警：热度和行情表现进入系统观察区。</li>
                             <li>关注：百度热搜榜内进入观察名单，可结合舆情、热度和主力资金持续跟踪。</li>
                         </ul>
                     </div>
                     <div class="guide-section">
                         <h3>使用建议</h3>
                         <ul class="guide-list">
-                            <li>优先结合百度热度、涨幅、量比、成交额、距离涨停幅度和主力资金方向综合判断。</li>
+                            <li>优先结合百度热度、涨幅、量比、换手率、成交额和主力资金方向综合判断。</li>
                             <li>主力资金流向是独立参考项，尤其关注最近一天是否由净流出转为净流入。</li>
                             <li>AI 分析和大盘分析均为系统定时更新，页面不提供手动触发分析。</li>
                             <li>非交易时段系统默认停止实时抓取与 AI 更新，页面展示以上一次有效结果为准。</li>
@@ -2693,9 +2681,6 @@
 
             // 排序
             alerts.sort((a, b) => {
-                if (sortField === 'distance') {
-                    return (a.distance_to_limit || 0) - (b.distance_to_limit || 0);
-                }
                 if (sortField === 'ai_score') {
                     // AI评分排序：已分析的在前，未分析的在后
                     const aScore = a.ai_score;
@@ -2711,7 +2696,7 @@
                 const emptyMessage = searchKeyword ? '未找到匹配的股票' : (currentDataMeta.is_historical_data ? '上一交易日暂无预警信号' : '暂无预警信号');
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="15" class="no-data">
+                        <td colspan="13" class="no-data">
                             <span style="font-size: 3em;">📭</span><br><br>
                             ${safeText(emptyMessage)}
                         </td>
@@ -2730,18 +2715,12 @@
                 const levelClass = `level-${rawLevel}`;
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
                 const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
-                const changePct = safeNumber(alert.change_pct, 0);
                 const quoteChange = formatQuoteChange(alert);
-                const distanceToLimit = safeNumber(alert.distance_to_limit, 0);
                 const score = safePercentWidth(alert.score);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
                 const turnoverRate = safeNumber(alert.turnover_rate, 0);
 
                 const changeClass = quoteChange.className;
-
-                let distanceClass = 'distance-far';
-                if (distanceToLimit <= 1) distanceClass = 'distance-close';
-                else if (distanceToLimit <= 3) distanceClass = 'distance-medium';
 
                 let scoreColor = '#27ae60';
                 if (score >= 70) scoreColor = '#e74c3c';
@@ -2755,7 +2734,6 @@
                 const icon = getStockIcon(safeCode);
                 const isFavorite = favorites.includes(safeCode);
 
-                const limitPrice = alert.limit_price ? safeFixed(alert.limit_price, 2) : '-';
                 const stockQuoteUrl = getStockQuoteUrl(safeCode);
                 const stockAnalysisUrl = getStockAnalysisUrl(safeCode);
                 const hotSectorText = Array.isArray(alert.hot_sector_names) && alert.hot_sector_names.length
@@ -2809,8 +2787,6 @@
                                 <span class="change-amt">${safeText(quoteChange.amtText)}</span>
                             </div>
                         </td>
-                        <td class="distance ${distanceClass}">${distanceToLimit.toFixed(2)}%</td>
-                        <td class="price">¥${safeText(limitPrice)}</td>
                         <td>
                             <div class="score-cell">
                                 <div class="score-bar">
@@ -2857,9 +2833,7 @@
                 const levelClass = `level-${rawLevel}`;
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
                 const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
-                const changePct = safeNumber(alert.change_pct, 0);
                 const quoteChange = formatQuoteChange(alert);
-                const distanceToLimit = safeNumber(alert.distance_to_limit, 0);
                 const score = safeNumber(alert.score, 0);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
                 const turnoverRate = safeNumber(alert.turnover_rate, 0);
@@ -2901,16 +2875,16 @@
                                 <div class="value ${fundSummary.className === 'inflow' ? 'change-up' : fundSummary.className === 'outflow' ? 'change-down' : ''}">${safeText(fundSummary.shortLabel)}</div>
                             </div>
                             <div class="mobile-card-metric">
-                                <div class="label">距涨停</div>
-                                <div class="value">${distanceToLimit.toFixed(2)}%</div>
-                            </div>
-                            <div class="mobile-card-metric">
                                 <div class="label">量比</div>
                                 <div class="value">${volumeRatio.toFixed(2)}</div>
                             </div>
                             <div class="mobile-card-metric">
                                 <div class="label">换手</div>
                                 <div class="value">${turnoverRate.toFixed(2)}%</div>
+                            </div>
+                            <div class="mobile-card-metric">
+                                <div class="label">成交额</div>
+                                <div class="value">${safeText(formatAmount(alert.amount))}</div>
                             </div>
                         </div>
                         <div class="mobile-card-footer">
