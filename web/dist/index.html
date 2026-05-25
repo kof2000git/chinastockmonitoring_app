@@ -630,17 +630,17 @@
         .mobile-alert-card {
             background: rgba(255,255,255,0.06);
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
         }
 
         .mobile-card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 14px;
+            gap: 8px;
+            margin-bottom: 8px;
         }
 
         .mobile-card-title {
@@ -652,70 +652,97 @@
 
         .mobile-card-name {
             font-weight: 700;
-            font-size: 1.05em;
+            font-size: 0.98em;
         }
 
         .mobile-card-code {
             color: #9aa4bf;
-            font-size: 0.82em;
-            margin-top: 3px;
+            font-size: 0.76em;
+            margin-top: 2px;
         }
 
         .mobile-card-price {
             text-align: right;
             font-weight: 700;
-            font-size: 1.15em;
+            font-size: 1.02em;
         }
 
         .mobile-card-change {
-            margin-top: 3px;
-            font-size: 0.88em;
+            margin-top: 2px;
+            font-size: 0.82em;
         }
 
         .mobile-card-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
         .mobile-card-metric {
             background: rgba(0,0,0,0.22);
-            border-radius: 12px;
-            padding: 9px 8px;
+            border-radius: 8px;
+            padding: 6px 5px;
             text-align: center;
+            min-width: 0;
         }
 
         .mobile-card-metric .label {
             color: #8c94aa;
-            font-size: 0.72em;
-            margin-bottom: 4px;
+            font-size: 0.66em;
+            margin-bottom: 2px;
         }
 
         .mobile-card-metric .value {
             font-weight: 700;
-            font-size: 0.92em;
+            font-size: 0.8em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-card-fund {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.76em;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            color: #9aa4bf;
+        }
+
+        .mobile-card-fund.inflow {
+            color: #ff7675;
+            background: rgba(231,76,60,0.14);
+        }
+
+        .mobile-card-fund.outflow {
+            color: #2ecc71;
+            background: rgba(46,204,113,0.14);
         }
 
         .mobile-card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .mobile-card-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .mobile-card-action {
             border: none;
             border-radius: 999px;
-            padding: 9px 13px;
+            padding: 6px 10px;
             background: rgba(72,219,251,0.18);
             color: #fff;
             font-weight: 600;
+            font-size: 0.82em;
         }
 
         .mobile-empty-card {
@@ -1341,60 +1368,60 @@
             }
 
             .container {
-                padding: 14px;
-                padding-left: max(14px, env(safe-area-inset-left));
-                padding-right: max(14px, env(safe-area-inset-right));
+                padding: 8px;
+                padding-left: max(8px, env(safe-area-inset-left));
+                padding-right: max(8px, env(safe-area-inset-right));
             }
 
             .header {
                 flex-direction: column;
-                gap: 12px;
+                gap: 8px;
                 text-align: left;
                 align-items: stretch;
                 padding: 12px 0 8px;
-                margin-bottom: 12px;
+                margin-bottom: 8px;
                 border-bottom: none;
             }
 
             .producer-credit {
                 margin-bottom: 6px;
-                padding: 5px 10px;
-                font-size: 0.76em;
+                padding: 4px 8px;
+                font-size: 0.72em;
             }
 
             .header-left h1 {
-                font-size: 1.35em;
+                font-size: 1.18em;
             }
 
             .header-left .subtitle {
-                font-size: 0.8em;
+                font-size: 0.74em;
             }
 
             .header-right {
                 width: 100%;
                 justify-content: flex-start;
                 flex-wrap: wrap;
-                gap: 8px;
+                gap: 6px;
             }
 
             .market-time {
-                flex: 1 1 135px;
-                padding: 8px 12px;
+                flex: 1 1 120px;
+                padding: 6px 8px;
             }
 
             .market-time .time {
-                font-size: 1.15em;
+                font-size: 1em;
             }
 
             .toggle-btn {
-                padding: 8px 10px;
-                font-size: 0.95em;
+                padding: 7px 8px;
+                font-size: 0.86em;
             }
 
             .apk-download-btn {
-                flex: 1 1 160px;
-                padding: 9px 10px;
-                font-size: 0.88em;
+                flex: 1 1 145px;
+                padding: 7px 8px;
+                font-size: 0.8em;
             }
 
             .guide-trigger {
@@ -1408,28 +1435,38 @@
 
             .status-cards {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
+                gap: 6px;
+                margin-bottom: 10px;
             }
 
             .status-card {
-                padding: 14px 10px;
+                border-radius: 10px;
+                padding: 8px 6px;
             }
 
             .status-card .icon {
-                font-size: 1.5em;
+                font-size: 1.1em;
+                margin-bottom: 4px;
             }
 
             .status-card .value {
-                font-size: 1.55em;
+                font-size: 1.22em;
             }
 
             .status-card .label {
-                font-size: 0.82em;
+                font-size: 0.72em;
+                margin-top: 2px;
+            }
+
+            .status-card .sub-label {
+                font-size: 0.64em;
+                margin-top: 2px;
             }
 
             .market-analysis-card {
                 border-radius: 16px;
-                padding: 15px;
+                border-radius: 12px;
+                padding: 10px;
             }
 
             .market-header {
@@ -1443,9 +1480,9 @@
                 position: sticky;
                 top: 0;
                 z-index: 20;
-                margin: 0 -14px 12px;
-                padding: 12px 14px;
-                border-radius: 0 0 18px 18px;
+                margin: 0 -8px 8px;
+                padding: 8px;
+                border-radius: 0 0 12px 12px;
                 background: rgba(16,24,47,0.96);
                 backdrop-filter: blur(12px);
             }
@@ -1469,14 +1506,14 @@
 
             .level-tab {
                 flex: 0 0 auto;
-                padding: 9px 13px;
-                font-size: 0.86em;
+                padding: 7px 10px;
+                font-size: 0.78em;
             }
 
             .sort-select {
                 width: 100%;
-                height: 42px;
-                font-size: 15px;
+                height: 36px;
+                font-size: 14px;
             }
 
             .table-container {
@@ -1485,12 +1522,12 @@
 
             .mobile-alert-list {
                 display: grid;
-                gap: 12px;
-                margin-bottom: 18px;
+                gap: 8px;
+                margin-bottom: 12px;
             }
 
             .mobile-card-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
             .footer {
@@ -1588,7 +1625,7 @@
                     📘 使用说明
                 </button>
                 <a class="apk-download-btn"
-                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.3/ChinaStockMonitor-v1.0.3.apk"
+                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.4/ChinaStockMonitor-v1.0.4.apk"
                    target="_blank"
                    rel="noopener noreferrer"
                    title="下载安卓客户端 APK">
@@ -1888,6 +1925,35 @@
 
         function safeFixed(value, digits = 2, fallback = 0) {
             return safeNumber(value, fallback).toFixed(digits);
+        }
+
+        function formatMainFundFlowSummary(summary) {
+            if (!summary || typeof summary !== 'object') {
+                return {
+                    className: 'neutral',
+                    label: '资金暂无',
+                    shortLabel: '暂无',
+                    amountText: '-',
+                    title: '暂无主力资金流向'
+                };
+            }
+            const trend = String(summary.trend || '暂无');
+            const rawAmount = summary.latest_main_net_inflow;
+            const amount = Number(rawAmount);
+            const hasAmount = Number.isFinite(amount);
+            const isInflow = trend.includes('流入') || (hasAmount && amount > 0);
+            const isOutflow = trend.includes('流出') || (hasAmount && amount < 0);
+            const className = isInflow ? 'inflow' : isOutflow ? 'outflow' : 'neutral';
+            const shortLabel = isInflow ? '流入' : isOutflow ? '流出' : trend;
+            const amountText = hasAmount ? `${amount > 0 ? '+' : ''}${amount.toFixed(0)}万` : '-';
+            const ratio = summary.latest_main_net_inflow_ratio;
+            return {
+                className,
+                label: `主力${shortLabel}`,
+                shortLabel,
+                amountText,
+                title: `最近一天${summary.latest_date || ''} 主力${shortLabel} ${amountText}${ratio !== null && ratio !== undefined ? `，净占比${ratio}%` : ''}`
+            };
         }
 
         function safePercentWidth(value) {
@@ -2492,6 +2558,7 @@
                 const hotSectorText = Array.isArray(alert.hot_sector_names) && alert.hot_sector_names.length
                     ? alert.hot_sector_names.slice(0, 2).join(' / ')
                     : '';
+                const fundSummary = formatMainFundFlowSummary(alert.main_fund_flow_summary);
 
                 // AI评分显示
                 let aiScoreDisplay = '-';
@@ -2528,6 +2595,7 @@
                                     <div class="stock-name"><a class="stock-link" href="${safeText(stockQuoteUrl)}" target="_blank" rel="noopener noreferrer">${safeName}</a></div>
                                     <div class="stock-code"><a class="stock-link" href="${safeText(stockAnalysisUrl)}" target="_blank" rel="noopener noreferrer">${safeText(safeCode, '-')}</a></div>
                                     ${hotSectorText ? `<div class="stock-code">${safeText(hotSectorText)}</div>` : ''}
+                                    <div class="stock-code">${safeText(fundSummary.label)} ${safeText(fundSummary.amountText)}</div>
                                 </div>
                             </div>
                         </td>
@@ -2600,6 +2668,7 @@
                 const stockAnalysisUrl = getStockAnalysisUrl(safeCode);
                 const aiScore = alert.ai_score !== null && alert.ai_score !== undefined ? alert.ai_score : '分析中';
                 const alertTime = alert.alert_time ? new Date(alert.alert_time).toLocaleTimeString() : '-';
+                const fundSummary = formatMainFundFlowSummary(alert.main_fund_flow_summary);
 
                 return `
                     <div class="mobile-alert-card">
@@ -2626,6 +2695,10 @@
                                 <div class="value">${safeText(aiScore)}</div>
                             </div>
                             <div class="mobile-card-metric">
+                                <div class="label">主力</div>
+                                <div class="value ${fundSummary.className === 'inflow' ? 'change-up' : fundSummary.className === 'outflow' ? 'change-down' : ''}">${safeText(fundSummary.shortLabel)}</div>
+                            </div>
+                            <div class="mobile-card-metric">
                                 <div class="label">距涨停</div>
                                 <div class="value">${distanceToLimit.toFixed(2)}%</div>
                             </div>
@@ -2637,13 +2710,12 @@
                                 <div class="label">换手</div>
                                 <div class="value">${turnoverRate.toFixed(2)}%</div>
                             </div>
-                            <div class="mobile-card-metric">
-                                <div class="label">时间</div>
-                                <div class="value">${safeText(alertTime)}</div>
-                            </div>
                         </div>
                         <div class="mobile-card-footer">
-                            <span class="level-badge ${levelClass}">${safeText(levelEmoji)} ${safeText(levelText)}</span>
+                            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
+                                <span class="level-badge ${levelClass}">${safeText(levelEmoji)} ${safeText(levelText)}</span>
+                                <span class="mobile-card-fund ${fundSummary.className}" title="${safeText(fundSummary.title)}">主力${safeText(fundSummary.shortLabel)} ${safeText(fundSummary.amountText)}</span>
+                            </div>
                             <div class="mobile-card-actions">
                                 <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${safeJsString(safeCode)}')">${isFavorite ? '⭐' : '☆'}</button>
                                 <button class="mobile-card-action" onclick="showStockDetail('${safeJsString(safeCode)}')">详情</button>
