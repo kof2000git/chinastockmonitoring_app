@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>A股涨停监控系统</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" type="image/svg+xml">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230b0f14'/%3E%3Cpath d='M14 44V30M26 44V22M38 44V26M50 44V16' stroke='%234c8dff' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E" type="image/svg+xml">
     <style>
         * {
             margin: 0;
@@ -12,10 +12,45 @@
             box-sizing: border-box;
         }
 
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 3000;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #48dbfb;
+            color: #101828;
+            font-weight: 700;
+            transform: translateY(-150%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        :where(a, button, input, select, [tabindex]):focus-visible {
+            outline: 3px solid #48dbfb;
+            outline-offset: 3px;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             min-height: 100vh;
+            min-height: 100dvh;
             color: #fff;
         }
 
@@ -58,7 +93,7 @@
         }
 
         .header-left .subtitle {
-            color: #888;
+            color: #b8c2d9;
             font-size: 0.9em;
             margin-top: 5px;
         }
@@ -169,13 +204,13 @@
         }
 
         .status-card .label {
-            color: #888;
+            color: #b8c2d9;
             font-size: 0.85em;
             margin-top: 5px;
         }
 
         .status-card .sub-label {
-            color: #666;
+            color: #b8c2d9;
             font-size: 0.75em;
             margin-top: 4px;
             line-height: 1.4;
@@ -208,7 +243,7 @@
             margin-bottom: 15px;
         }
 
-        .market-header h4 {
+        .market-header h2 {
             margin: 0;
             font-size: 1.2em;
             display: flex;
@@ -239,7 +274,7 @@
         }
 
         .market-item .label {
-            color: #888;
+            color: #b8c2d9;
             font-size: 0.85em;
             margin-bottom: 5px;
         }
@@ -277,7 +312,7 @@
             padding-top: 15px;
             border-top: 1px solid rgba(255,255,255,0.1);
             font-size: 0.85em;
-            color: #888;
+            color: #b8c2d9;
         }
 
         /* 搜索和过滤栏 */
@@ -306,16 +341,15 @@
         }
 
         .search-box input::placeholder {
-            color: #888;
+            color: #b8c2d9;
         }
 
         .search-box input:focus {
-            outline: none;
             background: rgba(255,255,255,0.15);
         }
 
         .search-box::before {
-            content: '🔍';
+            content: "";
             position: absolute;
             left: 15px;
             top: 50%;
@@ -385,6 +419,18 @@
 
         .table-scroll {
             overflow-x: auto;
+            max-inline-size: 100%;
+        }
+
+        .table-scroll:focus-visible {
+            outline-offset: -3px;
+        }
+
+        caption {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #b8c2d9;
         }
 
         /* 表格 */
@@ -494,7 +540,7 @@
         }
 
         .stock-code {
-            color: #888;
+            color: #b8c2d9;
             font-size: 0.8em;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -522,7 +568,7 @@
 
         .change-amt {
             font-size: 0.8em;
-            color: #888;
+            color: #b8c2d9;
         }
 
         /* 预警级别 */
@@ -592,7 +638,7 @@
 
         .indicator-label {
             font-size: 0.75em;
-            color: #666;
+            color: #b8c2d9;
         }
 
         /* 操作按钮 */
@@ -615,7 +661,7 @@
         .no-data {
             text-align: center;
             padding: 60px;
-            color: #888;
+            color: #b8c2d9;
         }
 
         /* 底部信息 */
@@ -624,7 +670,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            color: #666;
+            color: #b8c2d9;
             font-size: 0.85em;
             flex-wrap: wrap;
             gap: 10px;
@@ -862,14 +908,14 @@
 
         .toast-message {
             font-size: 0.85em;
-            color: #888;
+            color: #b8c2d9;
             margin-top: 3px;
         }
 
         .toast-close {
             background: none;
             border: none;
-            color: #888;
+            color: #b8c2d9;
             cursor: pointer;
             font-size: 1.2em;
         }
@@ -894,21 +940,25 @@
 
         /* 弹窗样式 */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.8);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            max-height: none;
+            margin: 0;
             padding: 20px;
+            border: 0;
+            background: transparent;
+            color: inherit;
         }
 
-        .modal-overlay.active {
+        .modal-overlay[open] {
             display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay::backdrop {
+            background: rgba(0,0,0,0.8);
         }
 
         .modal {
@@ -917,7 +967,9 @@
             max-width: 900px;
             width: 100%;
             max-height: 90vh;
+            max-height: 90dvh;
             overflow-y: auto;
+            overscroll-behavior: contain;
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             animation: modalSlideIn 0.3s ease-out;
         }
@@ -949,7 +1001,7 @@
         .modal-close {
             background: none;
             border: none;
-            color: #888;
+            color: #b8c2d9;
             font-size: 2em;
             cursor: pointer;
             padding: 0;
@@ -1024,21 +1076,6 @@
             flex-wrap: wrap;
         }
 
-        .guide-checkbox {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #cfcfe6;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .guide-checkbox input {
-            width: 16px;
-            height: 16px;
-            accent-color: #48dbfb;
-        }
-
         .guide-actions {
             display: flex;
             gap: 12px;
@@ -1104,7 +1141,7 @@
         }
 
         .stock-detail-info .code {
-            color: #888;
+            color: #b8c2d9;
             font-size: 1em;
         }
 
@@ -1166,7 +1203,7 @@
 
         .ai-score-card-title {
             font-size: 0.9em;
-            color: #888;
+            color: #b8c2d9;
             margin-bottom: 15px;
         }
 
@@ -1307,7 +1344,7 @@
         }
 
         .ai-source-item .label {
-            color: #888;
+            color: #b8c2d9;
             font-size: 0.85em;
             margin-bottom: 6px;
         }
@@ -1347,7 +1384,7 @@
         .ai-loading {
             text-align: center;
             padding: 40px;
-            color: #888;
+            color: #b8c2d9;
         }
 
         .ai-loading .spinner {
@@ -1554,6 +1591,7 @@
             .modal {
                 width: 100%;
                 max-height: 96vh;
+                max-height: 96dvh;
                 margin: auto 0 0;
                 border-radius: 16px 16px 0 0;
             }
@@ -1573,7 +1611,7 @@
                 font-size: 1.35em;
             }
 
-            .modal-overlay {
+            .modal-overlay[open] {
                 align-items: flex-end;
             }
 
@@ -1788,72 +1826,1729 @@
                 color: #48dbfb;
             }
         }
+        @media (prefers-reduced-motion: reduce) {
+            .skip-link,
+            .level-tab:hover,
+            .level-tab.active,
+            .favorite-btn:hover,
+            .status-card:hover,
+            .btn:hover,
+            .action-btn:hover {
+                transform: none;
+            }
+
+            tr.new-alert,
+            .level-badge.level-4,
+            .connected .status-dot,
+            .toast,
+            .modal,
+            .ai-loading .spinner {
+                animation: none;
+            }
+
+            .score-fill,
+            .favorite-btn,
+            .toggle-btn,
+            .action-btn,
+            .search-box input {
+                transition: none;
+            }
+        }
+        :root {
+            --bg: #0b0f14;
+            --surface: #11171f;
+            --surface-raised: #161d26;
+            --surface-hover: #1b2430;
+            --border: #2e3a49;
+            --border-strong: #56657a;
+            --text: #e5edf5;
+            --muted: #93a1b3;
+            --subtle: #748298;
+            --accent: #4c8dff;
+            --accent-soft: rgba(76, 141, 255, 0.12);
+            --up: #ef5b67;
+            --down: #22b889;
+            --warning: #e0a12b;
+            color-scheme: dark;
+        }
+
+        html {
+            background: var(--bg);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.5;
+            font-variant-numeric: tabular-nums;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 1480px;
+            padding-inline: 28px;
+        }
+
+        .skip-link {
+            border-radius: 4px;
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        :where(a, button, input, select, [tabindex]):focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .producer-credit {
+            display: block;
+            margin-bottom: 10px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--subtle);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .header {
+            align-items: center;
+            gap: 24px;
+            padding: 8px 0 20px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-left h1 {
+            margin: 0;
+            padding: 0;
+            background: none;
+            background-clip: initial;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: currentColor;
+            color: var(--text);
+            font-size: 23px;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+        }
+
+        .terminal-badge {
+            padding: 2px 7px;
+            border: 1px solid var(--border-strong);
+            border-radius: 3px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .header-left .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .primary-nav {
+            display: flex;
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        .primary-nav a {
+            position: relative;
+            padding: 2px 0;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .primary-nav a:hover {
+            color: var(--text);
+        }
+
+        .primary-nav a[aria-current="page"] {
+            color: var(--text);
+        }
+
+        .primary-nav a[aria-current="page"]::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -7px;
+            left: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .market-time {
+            min-width: 96px;
+            margin-right: 6px;
+            text-align: right;
+        }
+
+        .market-time .time {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .market-time .status {
+            margin-top: 1px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .toggle-btn,
+        .guide-trigger,
+        .apk-download-btn {
+            min-height: 34px;
+            padding: 7px 11px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface);
+            box-shadow: none;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .toggle-btn:hover,
+        .guide-trigger:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .toggle-btn.disabled {
+            color: var(--subtle);
+        }
+
+        .apk-download-btn {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .apk-download-btn:hover {
+            background: #3d7ee8;
+        }
+
+        .connection-status {
+            gap: 6px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+        }
+
+        .connection-status.connected {
+            border-color: rgba(34, 184, 137, 0.35);
+            color: var(--down);
+        }
+
+        .connection-status.disconnected {
+            border-color: rgba(239, 91, 103, 0.3);
+            color: var(--up);
+        }
+
+        .status-cards {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--border);
+        }
+
+        .status-card,
+        .status-card.highlight {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            min-height: 96px;
+            padding: 16px 18px;
+            border: 0;
+            border-radius: 0;
+            background: var(--surface);
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .status-card:hover {
+            background: var(--surface-hover);
+            transform: none;
+        }
+
+        .status-card.highlight::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: var(--warning);
+        }
+
+        .status-card .icon {
+            display: none;
+        }
+
+        .status-card .value {
+            order: -1;
+            color: var(--text);
+            font-size: 26px;
+            font-weight: 650;
+            line-height: 1.15;
+            text-shadow: none;
+        }
+
+        .status-card .value.up { color: var(--up); }
+        .status-card .value.info { color: var(--text); }
+        .status-card .value.success { color: var(--down); }
+        .status-card .value.warning { color: var(--warning); }
+        .status-card .value.urgent { color: var(--up); }
+
+        .status-card .label {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-card .sub-label {
+            margin-top: 2px;
+            color: var(--subtle);
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .market-analysis-card {
+            margin-bottom: 16px;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            box-shadow: none;
+        }
+
+        .market-header {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .market-header h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .market-actions {
+            margin: 0;
+        }
+
+        .action-btn,
+        .mobile-card-action,
+        .expand-btn,
+        .back-btn {
+            min-height: 30px;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface-raised);
+            color: var(--muted);
+            font-size: 12px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .action-btn:hover,
+        .mobile-card-action:hover,
+        .expand-btn:hover,
+        .back-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .market-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            padding: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .market-item {
+            padding: 14px 16px;
+            border: 0;
+            border-right: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+            text-align: left;
+        }
+
+        .market-item:last-child {
+            border-right: 0;
+        }
+
+        .market-item .label {
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .market-item .value {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .market-item .value.trend-up { color: var(--up); }
+        .market-item .value.trend-down { color: var(--down); }
+        .market-item .value.trend-neutral { color: var(--warning); }
+
+        .market-advice {
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr);
+            gap: 12px;
+            margin: 0;
+            padding: 11px 16px;
+            border-top: 1px solid var(--border);
+            border-left: 0;
+            border-radius: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .market-advice .label {
+            margin: 0;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .market-meta {
+            margin: 0;
+            padding: 8px 16px;
+            border-top: 1px solid var(--border);
+            color: var(--subtle);
+            font-size: 11px;
+        }
+
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            box-shadow: none;
+        }
+
+        .search-box {
+            flex: 0 1 270px;
+            min-width: 180px;
+        }
+
+        .search-box::before {
+            left: 11px;
+            width: 14px;
+            height: 14px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393a1b3' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+            content: "";
+        }
+
+        .search-box input {
+            height: 36px;
+            padding: 7px 10px 7px 32px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--subtle);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            background: var(--surface-raised);
+        }
+
+        .level-tabs {
+            flex: 1;
+            flex-wrap: nowrap;
+            gap: 3px;
+            min-width: 0;
+            padding: 3px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg);
+        }
+
+        .level-tab {
+            flex: 0 0 auto;
+            gap: 6px;
+            min-height: 28px;
+            padding: 4px 10px;
+            border-radius: 3px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .level-tab::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            content: "";
+        }
+
+        .level-tab.all::before { display: none; }
+        .level-tab.level-1 { color: var(--down); }
+        .level-tab.level-2 { color: var(--warning); }
+        .level-tab.level-3 { color: #f07c4f; }
+        .level-tab.level-4 { color: var(--up); }
+
+        .level-tab:hover,
+        .level-tab.active {
+            background: var(--surface-hover);
+            box-shadow: none;
+            color: var(--text);
+            transform: none;
+        }
+
+        .level-tab.active::before {
+            background: var(--accent);
+        }
+
+        .level-tab.level-1.active::before { background: var(--down); }
+        .level-tab.level-2.active::before { background: var(--warning); }
+        .level-tab.level-3.active::before { background: #f07c4f; }
+        .level-tab.level-4.active::before { background: var(--up); }
+
+        .level-tab .count {
+            min-width: 20px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.06);
+            color: inherit;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .sort-select {
+            flex: 0 0 auto;
+            height: 36px;
+            padding: 6px 28px 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: var(--bg);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .table-container {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+        }
+
+        .table-scroll {
+            max-height: calc(100dvh - 410px);
+            min-height: 320px;
+            overflow: auto;
+            overscroll-behavior: contain;
+            scrollbar-color: var(--border-strong) var(--surface);
+        }
+
+        caption {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        table {
+            min-width: 1180px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        thead th {
+            position: sticky;
+            top: 41px;
+            z-index: 2;
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--border-strong);
+            background: var(--surface-raised);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: default;
+        }
+
+        thead th:hover {
+            background: var(--surface-raised);
+        }
+
+        tbody td {
+            padding: 9px 8px;
+            border-bottom: 1px solid rgba(38, 49, 64, 0.7);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        tbody tr:hover td {
+            background: var(--surface-hover);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        td:nth-child(4),
+        td:nth-child(5),
+        td:nth-child(9),
+        td:nth-child(10),
+        td:nth-child(11),
+        td:nth-child(12) {
+            text-align: right;
+        }
+
+        .stock-info {
+            gap: 8px;
+        }
+
+        .stock-icon,
+        .stock-icon.sh,
+        .stock-icon.sz,
+        .stock-icon.cy,
+        .stock-icon.kc {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background: var(--surface-raised);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .stock-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stock-link:hover {
+            color: var(--accent);
+        }
+
+        .stock-code {
+            color: var(--subtle);
+            font-size: 10px;
+        }
+
+        .price {
+            font-size: 13px;
+        }
+
+        .change-up,
+        .value.up,
+        .ai-detail-score-value.high {
+            color: var(--up) !important;
+        }
+
+        .change-down,
+        .ai-detail-score-value.low {
+            color: var(--down) !important;
+        }
+
+        .change-amt {
+            color: var(--subtle);
+            font-size: 10px;
+        }
+
+        .level-badge {
+            gap: 5px;
+            min-width: 54px;
+            padding: 3px 7px;
+            border: 1px solid currentColor;
+            border-radius: 3px;
+            background: transparent;
+            font-size: 11px;
+            font-weight: 600;
+            animation: none;
+        }
+
+        .level-badge::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            content: "";
+        }
+
+        .level-badge.level-1 { color: var(--down); }
+        .level-badge.level-2 { color: var(--warning); }
+        .level-badge.level-3 { color: #f07c4f; }
+        .level-badge.level-4 { color: var(--up); }
+
+        .score-cell {
+            gap: 7px;
+        }
+
+        .score-bar {
+            width: 48px;
+            height: 4px;
+            border-radius: 0;
+            background: var(--border);
+        }
+
+        .score-fill {
+            border-radius: 0;
+        }
+
+        .score-value {
+            font-size: 11px;
+        }
+
+        .favorite-btn {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--subtle);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .favorite-btn:hover,
+        .favorite-btn.active {
+            border-color: var(--border);
+            background: var(--surface-raised);
+            color: var(--warning);
+        }
+
+        .no-data {
+            height: 260px;
+            color: var(--muted) !important;
+            font-size: 13px;
+        }
+
+        .mobile-alert-list {
+            display: none;
+        }
+
+        .data-notice {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(224, 161, 43, 0.35);
+            border-radius: 4px;
+            background: rgba(224, 161, 43, 0.08);
+            color: #e8bd69;
+            font-size: 12px;
+        }
+
+        .footer {
+            padding-top: 18px;
+            padding-bottom: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--subtle);
+            font-size: 11px;
+        }
+
+        .footer > div:last-child {
+            margin-top: 4px;
+        }
+
+        .modal-overlay {
+            width: min(920px, calc(100% - 32px));
+            max-width: 920px;
+            max-height: calc(100dvh - 32px);
+            margin: auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-overlay[open] {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay::backdrop {
+            background: rgba(3, 6, 10, 0.76);
+            backdrop-filter: none;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 920px;
+            max-height: calc(100dvh - 32px);
+            border: 0;
+            border-radius: 0;
+            background: var(--surface);
+            color: var(--text);
+            animation: none;
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .modal-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface-raised);
+            color: var(--muted);
+            font-size: 20px;
+        }
+
+        .modal-close:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .modal-body {
+            padding: 18px;
+        }
+
+        .stock-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .stock-detail-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .stock-detail-info .code,
+        .stock-detail-price .change {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stock-detail-price {
+            text-align: right;
+        }
+
+        .stock-detail-price .price {
+            font-size: 24px;
+        }
+
+        .ai-analysis-section {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .ai-section-header {
+            margin-bottom: 12px;
+        }
+
+        .ai-section-header h4 {
+            margin: 0;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ai-score-cards {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .ai-score-card {
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface-raised);
+            box-shadow: none;
+        }
+
+        .ai-score-card.overall {
+            grid-column: span 2;
+            background: var(--surface-raised);
+        }
+
+        .ai-score-card-title {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .ai-score-value {
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .ai-score-circle,
+        .ai-score-circle.high,
+        .ai-score-circle.medium,
+        .ai-score-circle.low {
+            width: 68px;
+            height: 68px;
+            border: 4px solid var(--border-strong);
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .ai-score-circle.high { border-color: var(--up); }
+        .ai-score-circle.medium { border-color: var(--warning); }
+        .ai-score-circle.low { border-color: var(--down); }
+
+        .ai-score-circle .score {
+            color: var(--text);
+            font-size: 22px;
+        }
+
+        .ai-score-circle .label {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .ai-detail-score-value {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .ai-recommendation {
+            padding: 4px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: 3px;
+            background: transparent;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .ai-recommendation.buy { border-color: var(--up); color: var(--up); }
+        .ai-recommendation.sell { border-color: var(--down); color: var(--down); }
+        .ai-recommendation.hold { border-color: var(--warning); color: var(--warning); }
+
+        .stock-modal-content {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .ai-detail-score {
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: transparent;
+        }
+
+        .ai-detail-score-header {
+            margin-bottom: 8px;
+        }
+
+        .ai-detail-score-title {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .ai-progress-bar {
+            height: 4px;
+            border-radius: 0;
+            background: var(--border);
+        }
+
+        .ai-progress-fill {
+            border-radius: 0;
+        }
+
+        .ai-analysis-text {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .ai-source-summary {
+            margin-top: 12px;
+        }
+
+        .ai-source-grid {
+            gap: 6px;
+        }
+
+        .ai-source-item {
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            background: var(--bg);
+        }
+
+        .ai-source-item .label {
+            color: var(--subtle);
+            font-size: 10px;
+        }
+
+        .ai-source-item .value {
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .ai-source-list-title {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .ai-source-list ul {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .ai-error {
+            padding: 28px 16px;
+            border: 1px solid rgba(239, 91, 103, 0.3);
+            border-radius: 4px;
+            background: rgba(239, 91, 103, 0.06);
+            text-align: center;
+        }
+
+        .ai-error .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            margin-bottom: 8px;
+            border: 1px solid var(--up);
+            border-radius: 4px;
+            color: var(--up);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .guide-modal {
+            width: min(680px, calc(100% - 32px));
+        }
+
+        .guide-section {
+            margin-bottom: 18px;
+        }
+
+        .guide-section h3 {
+            margin-bottom: 7px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .guide-section p,
+        .guide-list {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        .guide-note {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg);
+        }
+
+        .guide-footer {
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .guide-btn {
+            min-height: 34px;
+            padding: 7px 13px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .guide-btn-secondary {
+            border: 1px solid var(--border);
+            background: var(--surface-raised);
+            color: var(--muted);
+        }
+
+        .guide-btn-primary {
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .toast-container {
+            right: 18px;
+            bottom: 18px;
+            width: min(340px, calc(100% - 28px));
+        }
+
+        .toast {
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: var(--surface-raised);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast-icon {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background: var(--bg);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .toast-title {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .toast-message {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .toast-close {
+            border-radius: 3px;
+            color: var(--muted);
+        }
+
+        .toast.level-3 .toast-icon { border-color: #f07c4f; color: #f07c4f; }
+        .toast.level-4 .toast-icon { border-color: var(--up); color: var(--up); }
+
+        .mobile-bottom-nav {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 0 0 env(safe-area-inset-bottom);
+            border-top: 1px solid var(--border-strong);
+            background: var(--surface);
+            backdrop-filter: none;
+        }
+
+        .mobile-bottom-nav button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 8px;
+            border: 0;
+            border-right: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .mobile-bottom-nav button:last-child {
+            border-right: 0;
+        }
+
+        .mobile-bottom-nav button.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .mobile-bottom-nav button.active::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 20%;
+            left: 20%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .toggle-btn,
+        .guide-trigger,
+        .connection-status,
+        .search-box input,
+        .sort-select,
+        .action-btn,
+        .mobile-card-action,
+        .favorite-btn:hover,
+        .favorite-btn.active,
+        .modal-close,
+        .ai-detail-score,
+        .ai-source-item,
+        .guide-btn-secondary,
+        .toast {
+            border-color: var(--border-strong);
+        }
+
+        @media (forced-colors: active) {
+            :root {
+                --bg: Canvas;
+                --surface: Canvas;
+                --surface-raised: Canvas;
+                --surface-hover: Highlight;
+                --border: CanvasText;
+                --border-strong: CanvasText;
+                --text: CanvasText;
+                --muted: CanvasText;
+                --subtle: GrayText;
+                --accent: LinkText;
+                --accent-soft: Highlight;
+                --up: LinkText;
+                --down: LinkText;
+                --warning: LinkText;
+            }
+
+            .level-badge,
+            .score-badge,
+            .toast-icon,
+            .ai-recommendation {
+                border-color: CanvasText;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .market-time {
+                margin-right: auto;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                padding-inline: 18px;
+            }
+
+            .status-cards {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .filter-bar {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex: 1 1 240px;
+            }
+
+            .level-tabs {
+                order: 3;
+                flex-basis: 100%;
+            }
+
+            .ai-score-cards {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: calc(54px + env(safe-area-inset-bottom));
+            }
+
+            .container {
+                padding: 12px 12px calc(18px + env(safe-area-inset-bottom));
+            }
+
+            .header {
+                gap: 12px;
+                padding-top: 0;
+                padding-bottom: 14px;
+                margin-bottom: 12px;
+            }
+
+            .header-left h1 {
+                font-size: 20px;
+            }
+
+            .terminal-badge {
+                font-size: 9px;
+            }
+
+            .header-left .subtitle {
+                font-size: 11px;
+            }
+
+            .primary-nav {
+                gap: 16px;
+                margin-top: 10px;
+            }
+
+            .primary-nav a {
+                font-size: 12px;
+            }
+
+            .header-right {
+                gap: 6px;
+            }
+
+            .market-time {
+                min-width: 82px;
+            }
+
+            .toggle-btn,
+            .guide-trigger,
+            .apk-download-btn,
+            .connection-status {
+                min-height: 34px;
+                padding-inline: 8px;
+                font-size: 11px;
+            }
+
+            .status-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                margin-bottom: 12px;
+            }
+
+            .status-card,
+            .status-card.highlight {
+                min-height: 82px;
+                padding: 12px;
+            }
+
+            .status-card:first-child {
+                grid-column: span 2;
+            }
+
+            .status-card .value {
+                font-size: 23px;
+            }
+
+            .market-analysis-card {
+                margin-bottom: 12px;
+            }
+
+            .market-header {
+                padding: 11px 12px;
+            }
+
+            .market-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .market-item {
+                padding: 11px 12px;
+            }
+
+            .market-item:nth-child(2) {
+                border-right: 0;
+            }
+
+            .market-item:last-child {
+                grid-column: span 2;
+                border-top: 1px solid var(--border);
+            }
+
+            .market-advice {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding: 10px 12px;
+            }
+
+            .filter-bar {
+                top: 0;
+                gap: 8px;
+                margin-bottom: 10px;
+                padding: 8px;
+            }
+
+            .search-box {
+                flex-basis: 100%;
+            }
+
+            .sort-select {
+                flex: 1;
+            }
+
+            .level-tabs {
+                order: initial;
+                flex-basis: auto;
+            }
+
+            .level-tab {
+                min-height: 32px;
+                padding-inline: 9px;
+            }
+
+            .table-container {
+                display: none;
+            }
+
+            .mobile-alert-list {
+                display: grid;
+                gap: 8px;
+            }
+
+            .mobile-alert-card {
+                padding: 13px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: var(--surface);
+                box-shadow: none;
+            }
+
+            .mobile-card-header {
+                padding-bottom: 11px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .mobile-card-name {
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .mobile-card-code {
+                color: var(--subtle);
+                font-size: 10px;
+            }
+
+            .mobile-card-price {
+                color: var(--text);
+                font-size: 17px;
+                font-weight: 650;
+            }
+
+            .mobile-card-price.change-up { color: var(--up); }
+            .mobile-card-price.change-down { color: var(--down); }
+
+            .mobile-card-change {
+                color: inherit;
+                font-size: 11px;
+                font-weight: 500;
+            }
+
+            .mobile-card-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0;
+                margin: 0;
+                padding: 8px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .mobile-card-metric {
+                padding: 4px 8px;
+                border-right: 1px solid var(--border);
+                border-radius: 0;
+                background: transparent;
+            }
+
+            .mobile-card-metric:nth-child(3n) {
+                border-right: 0;
+            }
+
+            .mobile-card-metric .label {
+                color: var(--subtle);
+                font-size: 10px;
+            }
+
+            .mobile-card-metric .value {
+                color: var(--text);
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .mobile-card-footer {
+                padding-top: 10px;
+            }
+
+            .mobile-card-fund {
+                color: var(--muted);
+                font-size: 10px;
+            }
+
+            .mobile-card-action {
+                min-height: 34px;
+            }
+
+            .favorite-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            .mobile-empty-card {
+                padding: 42px 16px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: var(--surface);
+                color: var(--muted);
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .footer {
+                padding-bottom: 12px;
+                font-size: 10px;
+            }
+
+            .modal-overlay,
+            .guide-modal {
+                width: calc(100% - 16px);
+                max-width: none;
+                max-height: calc(100dvh - 16px);
+                border-radius: 6px;
+            }
+
+            .modal-overlay[open] {
+                align-items: center;
+            }
+
+            .modal {
+                width: 100%;
+                max-width: none;
+                max-height: calc(100dvh - 16px);
+                border-radius: 0;
+            }
+
+            .modal-header {
+                padding: 12px 14px;
+            }
+
+            .modal-header h2 {
+                font-size: 15px;
+            }
+
+            .modal-body {
+                padding: 14px;
+            }
+
+            .stock-detail-info h3 {
+                font-size: 17px;
+            }
+
+            .stock-detail-price .price {
+                font-size: 21px;
+            }
+
+            .ai-score-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .ai-score-card {
+                padding: 9px;
+            }
+
+            .ai-score-card.overall {
+                grid-column: span 2;
+            }
+
+            .stock-modal-content {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .ai-detail-score {
+                padding: 12px;
+            }
+
+            .toast-container {
+                right: 10px;
+                bottom: calc(64px + env(safe-area-inset-bottom));
+                width: calc(100% - 20px);
+            }
+
+            .mobile-bottom-nav {
+                display: grid;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .status-card,
+            .toggle-btn,
+            .guide-trigger,
+            .apk-download-btn,
+            .action-btn,
+            .favorite-btn,
+            .level-tab,
+            .stock-link,
+            .modal-close,
+            .mobile-card-action {
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="toast-container" id="toastContainer"></div>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div>
 
-    <div class="container">
-        <div class="producer-credit">52Bluetooth群友荣誉出品</div>
-        <div class="header">
-            <div class="header-left">
-                <h1>📈 A股涨停监控系统</h1>
-                <p class="subtitle">监控百度热搜A股 · AI评分辅助筛选</p>
-            </div>
-            <div class="header-right">
-                <div class="market-time">
-                    <div class="time" id="currentTime">--:--:--</div>
-                    <div class="status" id="marketStatus">加载中...</div>
+        <header class="container">
+            <div class="producer-credit">52Bluetooth 群友荣誉出品</div>
+            <div class="header">
+                <div class="header-left">
+                    <div class="brand-line">
+                        <h1>A股涨停监控系统</h1>
+                        <span class="terminal-badge">实时监控</span>
+                    </div>
+                    <p class="subtitle">热搜股票 · 实时行情 · AI 辅助评分</p>
+                    <nav class="primary-nav" aria-label="主导航">
+                        <a href="index.html" aria-current="page">预警监控</a>
+                        <a href="market.html">大盘分析</a>
+                    </nav>
                 </div>
-                <button class="toggle-btn" id="soundToggle" onclick="toggleSound()" title="声音提醒">
-                    🔔
-                </button>
-                <button class="toggle-btn" id="toastToggle" onclick="toggleToast()" title="弹窗通知">
-                    💬
-                </button>
-                <button class="toggle-btn guide-trigger" onclick="openGuideModal()" title="使用说明">
-                    📘 使用说明
-                </button>
-                <a class="apk-download-btn"
-                   href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.9/ChinaStockMonitor-v1.0.9.apk"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   title="下载安卓客户端 APK">
-                    📱 下载安卓客户端
-                </a>
-                <div class="connection-status disconnected" id="connectionStatus">
-                    <span class="status-dot"></span>
-                    <span id="statusText">连接中</span>
+                <div class="header-right">
+                    <div class="market-time">
+                        <div class="time" id="currentTime">--:--:--</div>
+                        <div class="status" id="marketStatus">加载中...</div>
+                    </div>
+                    <button type="button" class="toggle-btn" id="soundToggle" onclick="toggleSound()" title="声音提醒" aria-label="声音提醒" aria-pressed="false">
+                        <span aria-hidden="true">声音</span>
+                    </button>
+                    <button type="button" class="toggle-btn" id="toastToggle" onclick="toggleToast()" title="弹窗通知" aria-label="弹窗通知" aria-pressed="false">
+                        <span aria-hidden="true">通知</span>
+                    </button>
+                    <button type="button" class="guide-trigger" onclick="openGuideModal()" title="使用说明">使用说明</button>
+                    <a class="apk-download-btn"
+                       href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.9/ChinaStockMonitor-v1.0.9.apk"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="下载安卓客户端 APK">下载安卓客户端</a>
+                    <div class="connection-status disconnected" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span id="statusText">连接中</span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </header>
 
+    <main class="container" id="mainContent" tabindex="-1">
         <div class="data-notice" id="historicalDataNotice"></div>
 
-        <div class="status-cards">
+        <div class="status-cards" role="region" aria-label="市场概览">
             <div class="status-card">
-                <div class="icon">📊</div>
                 <div class="value info" id="stockCount">-</div>
                 <div class="label">监控股票</div>
                 <div class="sub-label" id="stockScopeHint">不含创业板、科创板、北交所、ST股票</div>
             </div>
             <div class="status-card highlight">
-                <div class="icon">🚀</div>
                 <div class="value warning" id="alertCount">-</div>
                 <div class="label">预警信号</div>
             </div>
             <div class="status-card">
-                <div class="icon">🔴</div>
                 <div class="value up" id="limitUpCount">-</div>
                 <div class="label">已涨停</div>
             </div>
             <div class="status-card">
-                <div class="icon">⚡</div>
                 <div class="value urgent" id="urgentCount">-</div>
                 <div class="label">紧急预警</div>
             </div>
             <div class="status-card">
-                <div class="icon">👥</div>
                 <div class="value success" id="wsConnections">-</div>
                 <div class="label">在线用户</div>
             </div>
@@ -1862,13 +3557,13 @@
         <!-- 大盘分析卡片 -->
         <div class="market-analysis-card" id="marketAnalysisCard">
             <div class="market-header">
-                <h4>📊 大盘分析</h4>
+                <h2>大盘分析</h2>
                 <div class="market-actions">
                     <button class="action-btn" onclick="showMarketPage()">查看详情</button>
                 </div>
             </div>
             <div class="market-body" id="marketCardBody">
-                <div class="ai-loading">
+                <div class="ai-loading" role="status" aria-label="正在加载分析">
                     <div class="spinner"></div>
                     <p>正在加载大盘分析...</p>
                 </div>
@@ -1877,27 +3572,29 @@
 
         <div class="filter-bar">
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="搜索股票代码或名称..." oninput="handleSearch()">
+                <label class="visually-hidden" for="searchInput">搜索股票代码或名称</label>
+                <input type="search" id="searchInput" placeholder="搜索股票代码或名称..." autocomplete="off" oninput="handleSearch()">
             </div>
 
-            <div class="level-tabs">
-                <button class="level-tab all active" onclick="filterLevel(null, this)">
+            <div class="level-tabs" role="group" aria-label="按预警级别筛选">
+                <button type="button" class="level-tab all active" onclick="filterLevel(null, this)" aria-pressed="true">
                     全部 <span class="count" id="countAll">0</span>
                 </button>
-                <button class="level-tab level-4" onclick="filterLevel(4, this)">
-                    🔴 涨停 <span class="count" id="count4">0</span>
+                <button type="button" class="level-tab level-4" onclick="filterLevel(4, this)" aria-pressed="false">
+                    涨停 <span class="count" id="count4">0</span>
                 </button>
-                <button class="level-tab level-3" onclick="filterLevel(3, this)">
-                    🟠 紧急 <span class="count" id="count3">0</span>
+                <button type="button" class="level-tab level-3" onclick="filterLevel(3, this)" aria-pressed="false">
+                    紧急 <span class="count" id="count3">0</span>
                 </button>
-                <button class="level-tab level-2" onclick="filterLevel(2, this)">
-                    🟡 预警 <span class="count" id="count2">0</span>
+                <button type="button" class="level-tab level-2" onclick="filterLevel(2, this)" aria-pressed="false">
+                    预警 <span class="count" id="count2">0</span>
                 </button>
-                <button class="level-tab level-1" onclick="filterLevel(1, this)">
-                    🟢 关注 <span class="count" id="count1">0</span>
+                <button type="button" class="level-tab level-1" onclick="filterLevel(1, this)" aria-pressed="false">
+                    关注 <span class="count" id="count1">0</span>
                 </button>
             </div>
 
+            <label class="visually-hidden" for="sortSelect">股票排序方式</label>
             <select class="sort-select" id="sortSelect" onchange="handleSort()">
                 <option value="score">按评分排序</option>
                 <option value="ai_score">按AI评分排序</option>
@@ -1908,8 +3605,9 @@
         </div>
 
         <div class="table-container">
-            <div class="table-scroll">
+            <div class="table-scroll" role="region" aria-labelledby="alertsCaption" tabindex="0">
                 <table>
+                    <caption id="alertsCaption">A股涨停与预警股票列表</caption>
                     <colgroup>
                         <col style="width:54px">
                         <col style="width:54px">
@@ -1927,27 +3625,24 @@
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>排名</th>
-                            <th>自选</th>
-                            <th>股票</th>
-                            <th>现价</th>
-                            <th>涨跌</th>
-                            <th>评分</th>
-                            <th>AI评分</th>
-                            <th>级别</th>
-                            <th>量比</th>
-                            <th>换手率</th>
-                            <th>成交额</th>
-                            <th>预警时间</th>
-                            <th>操作</th>
+                            <th scope="col">排名</th>
+                            <th scope="col">自选</th>
+                            <th scope="col">股票</th>
+                            <th scope="col">现价</th>
+                            <th scope="col">涨跌</th>
+                            <th scope="col">评分</th>
+                            <th scope="col">AI评分</th>
+                            <th scope="col">级别</th>
+                            <th scope="col">量比</th>
+                            <th scope="col">换手率</th>
+                            <th scope="col">成交额</th>
+                            <th scope="col">预警时间</th>
+                            <th scope="col">操作</th>
                         </tr>
                     </thead>
                     <tbody id="alertTable">
                         <tr>
-                            <td colspan="13" class="no-data">
-                                <span style="font-size: 3em;">📊</span><br><br>
-                                正在加载数据...
-                            </td>
+                            <td colspan="13" class="no-data">正在加载数据...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1955,25 +3650,25 @@
         </div>
 
         <div class="mobile-alert-list" id="alertCards"></div>
+    </main>
 
-        <div class="footer">
-            <div>
-                最后更新: <span class="time" id="lastUpdate">-</span> |
-                <span id="refreshHint">数据按当前扫描配置自动刷新</span> |
-                <span id="apiAlertsLink" style="color:#48dbfb">API接口已受保护</span>
-            </div>
-            <div>
-                &copy; 2024 A股涨停监控系统 v1.0
-            </div>
+    <footer class="container footer">
+        <div>
+            最后更新: <span class="time" id="lastUpdate">-</span> |
+            <span id="refreshHint">数据按当前扫描配置自动刷新</span> |
+            <span id="apiAlertsLink" style="color:var(--accent)">API 接口已受保护</span>
         </div>
-    </div>
+        <div>
+            &copy; 2024 A股涨停监控系统 v1.0
+        </div>
+    </footer>
 
     <!-- 股票详情弹窗 -->
-    <div class="modal-overlay" id="stockModal">
+    <dialog class="modal-overlay" id="stockModal" aria-labelledby="modalTitle" closedby="any">
         <div class="modal">
             <div class="modal-header">
                 <h2 id="modalTitle">股票详情</h2>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭股票详情" autofocus>&times;</button>
             </div>
             <div class="modal-body">
                 <!-- 股票基本信息 -->
@@ -1984,12 +3679,12 @@
                 <!-- AI分析区域 -->
                 <div class="ai-analysis-section">
                     <div class="ai-section-header">
-                        <h4>&#x1F921; AI智能分析</h4>
+                        <h4>AI 智能分析</h4>
                     </div>
 
                     <!-- AI评分结果（由系统定时分析自动填充） -->
                     <div id="aiScoreResult">
-                        <div class="ai-loading">
+                        <div class="ai-loading" role="status" aria-label="正在加载分析">
                             <div class="spinner"></div>
                             <p>加载分析结果...</p>
                         </div>
@@ -1997,13 +3692,13 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <div class="modal-overlay" id="guideModal">
+    <dialog class="modal-overlay" id="guideModal" aria-labelledby="guideModalTitle" closedby="any">
         <div class="modal guide-modal">
             <div class="modal-header">
-                <h2>&#x1F4D6; 系统使用说明</h2>
-                <button class="modal-close" onclick="closeGuideModal()">&times;</button>
+                <h2 id="guideModalTitle">系统使用说明</h2>
+                <button type="button" class="modal-close" onclick="closeGuideModal()" aria-label="关闭使用说明" autofocus>&times;</button>
             </div>
             <div class="modal-body">
                 <div class="guide-content">
@@ -2052,25 +3747,21 @@
                         <p>股市有风险，投资需谨慎。第三方行情、舆情和资金流接口可能延迟或失败。QQ交流群：163918022</p>
                     </div>
                     <div class="guide-footer">
-                        <label class="guide-checkbox">
-                            <input type="checkbox" id="guideDontShowAgain">
-                            <span>下次进入不再弹出</span>
-                        </label>
                         <div class="guide-actions">
-                            <button class="guide-btn guide-btn-secondary" onclick="closeGuideModal()">关闭</button>
-                            <button class="guide-btn guide-btn-primary" onclick="closeGuideModal()">我知道了</button>
+                            <button type="button" class="guide-btn guide-btn-secondary" onclick="closeGuideModal()">关闭</button>
+                            <button type="button" class="guide-btn guide-btn-primary" onclick="closeGuideModal()">我知道了</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <nav class="mobile-bottom-nav">
-        <button class="active" onclick="scrollToTop()"><span>🏠</span><span>首页</span></button>
-        <button onclick="scrollToAlerts()"><span>🚀</span><span>预警</span></button>
-        <button onclick="showMarketPage()"><span>📊</span><span>大盘</span></button>
-        <button onclick="openGuideModal()"><span>📘</span><span>说明</span></button>
+    <nav class="mobile-bottom-nav" aria-label="移动端快捷导航">
+        <button type="button" class="active" onclick="scrollToTop()"><span>首页</span></button>
+        <button type="button" onclick="scrollToAlerts()"><span>预警</span></button>
+        <button type="button" onclick="showMarketPage()"><span>大盘</span></button>
+        <button type="button" onclick="openGuideModal()"><span>说明</span></button>
     </nav>
 
     <!-- 提示音 -->
@@ -2078,8 +3769,8 @@
         <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2JkJOQi4F3bWhjZm1yfIWLj4+NhoB5c21paGpvdXyDiIyNjImFgHt2cW1sa25ydnuAhIeJiYiGg4B8eHRxb29wcnV5fIGEh4iIh4WCf3x4dXJwcHBydXh8gIOGh4iHhYOAfXp3dHJxcXJ0d3p+gYSGh4eGhIJ/fHl2c3FwcXJ1eHyAg4aHh4aFgn98eXZ0cnFxcnR3en2BhIaHh4aEgX57eHVzcXBxc3V4fICAg4WHhoWDgX57eHVzcnFyc3Z5fYCDhoeHhoSDgH16d3RycXFydHd6fYGEhoeHhoSCf3x5dnNxcHFzdnh8gIOGh4eGhYKAfXp3dHJxcXN1eHuAg4aHh4aFg4B9endzc3FxcnR3en2BhIaHh4aFgn98eXZzcnFxc3V4fICDhoeHhoWCf3x5dnRycXFydHd6fYGEhoeHhoSDgH16d3RycXFydHd6fYGEhoeHhoSDgH17eHVzcnFycnV4e3+ChYeHhoWDgH17eHVzcnFxc3V4e3+ChYeHhoWCf3x5dnRycXFydHd6fYGEhoeHhoSDgH16d3RycXFydHd6fYGEhoeHhoSDf3x5dnNycXFydHd7foKFh4eGhYJ/fHl2c3JxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxcnR3en2BhIaHh4aFgn98eXZzcnFxc3V4fICDhoeHhoWCf3x5dnNycXFydXh7gIOGh4eGhYKAfXp3dHJxcXJ0d3p9gYSGh4eGhIKAfXp3dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5dnNycXFydXh7gIOGh4eGhYJ/fHl2dHJxcXJ0d3p9gYSGh4eGhYKAfXp3dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5dnNycXFydXh7gIOGh4eGhYJ/fHl2dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxcnV4e4CDhoeHhoWCf3x5dnRycXFydXh7gIOGh4eGhYJ/fHl2dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5dnRycXFydXh7gIOGh4eGhYJ/fHl2dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxcnV4e4CDhoeHhoWCf3x5dnRycXFydXh7gIOGh4eGhYJ/fHl2dHJxcXN1eHyAg4aHh4aFgn98eXZ0cnFxcnV4e4CDhoeHhoWCf3x5dnRycXFzdXh8gIOGh4eGhYJ/fHl2dHJxcXJ1eHuAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5dnRycXFzdXh8gIOGh4eGhYJ/fHl2dHJxcXN1eHyAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5dnRycXFzdXh8gIOGh4eGhYJ/fHl2dHJxcXN1eHyAg4aHh4aFgn98eXZ0cnFxc3V4fICDhoeHhoWCf3x5" type="audio/wav">
     </audio>
 
-    <script src="app-config.js?v=20260506-local-routing"></script>
-    <script src="app-runtime.js?v=20260506-local-routing"></script>
+    <script src="app-config.js?v=20261126-commercial-ui"></script>
+    <script src="app-runtime.js?v=20261126-commercial-ui"></script>
     <script>
         let allAlerts = [];
         let currentFilter = null;
@@ -2087,11 +3778,18 @@
         let sortField = 'score';
         let ws = null;
         let wsReconnectTimer = null;
+        let wsReconnectAttempt = 0;
+        let searchDebounceTimer = null;
         let soundEnabled = false;
         let toastEnabled = false;
-        let previousAlertCodes = new Set();
-        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-        const usageGuideStorageKey = 'hideUsageGuideHotSectorV2';
+        let previousAlertStates = new Map();
+        let alertBaselineReady = false;
+        let alertsRequestId = 0;
+        let statisticsRequestId = 0;
+        let alertsAbortController = null;
+        let statisticsAbortController = null;
+        let alertRevision = -1;
+        let favorites = loadFavorites();
         let currentDataMeta = {};
         const runtime = window.StockMonitorRuntime || {
             apiUrl: path => path,
@@ -2100,7 +3798,8 @@
                 return `${wsProtocol}://${window.location.host}${path}`;
             },
             navigate: path => { window.location.href = path; },
-            fetchOptions: options => options || {}
+            fetchOptions: options => options || {},
+            authenticateWebSocket: () => {}
         };
 
         function escapeHtml(value) {
@@ -2120,13 +3819,60 @@
             return escapeHtml(value);
         }
 
+        function loadFavorites() {
+            try {
+                const stored = JSON.parse(localStorage.getItem('favorites') || '[]');
+                if (!Array.isArray(stored)) {
+                    return [];
+                }
+                return [...new Set(stored.map(safeStockCode).filter(Boolean))];
+            } catch {
+                return [];
+            }
+        }
+
+        function isMissingValue(value) {
+            return value === null || value === undefined || value === '';
+        }
+
         function safeNumber(value, fallback = 0) {
+            if (isMissingValue(value)) {
+                return fallback;
+            }
             const number = Number(value);
             return Number.isFinite(number) ? number : fallback;
         }
 
-        function safeFixed(value, digits = 2, fallback = 0) {
-            return safeNumber(value, fallback).toFixed(digits);
+        function formatNumeric(value, digits = 2, suffix = '') {
+            return isMissingValue(value) || !Number.isFinite(Number(value))
+                ? '-'
+                : `${Number(value).toFixed(digits)}${suffix}`;
+        }
+
+        function formatAlertTime(value) {
+            if (isMissingValue(value)) {
+                return '-';
+            }
+            const date = new Date(value);
+            return Number.isFinite(date.getTime()) ? date.toLocaleTimeString() : '-';
+        }
+
+        function formatPrice(value) {
+            return isMissingValue(value) || !Number.isFinite(Number(value))
+                ? '-'
+                : `¥${Number(value).toFixed(2)}`;
+        }
+
+        function formatFundAmount(amount) {
+            const value = Number(amount);
+            if (!Number.isFinite(value)) {
+                return '-';
+            }
+            const absolute = Math.abs(value);
+            const sign = value > 0 ? '+' : '';
+            if (absolute >= 100000000) return `${sign}${(value / 100000000).toFixed(2)}亿`;
+            if (absolute >= 10000) return `${sign}${(value / 10000).toFixed(2)}万`;
+            return `${sign}${value.toFixed(0)}元`;
         }
 
         function isQuoteChangeVerified(alert) {
@@ -2142,13 +3888,18 @@
                     sign: ''
                 };
             }
-            const changePct = safeNumber(alert.change_pct, 0);
-            const changeAmt = safeNumber(alert.change_amt, 0);
-            const sign = changePct >= 0 ? '+' : '';
+            const changePct = Number(alert.change_pct);
+            const changeAmt = Number(alert.change_amt);
+            const hasPct = Number.isFinite(changePct);
+            const hasAmt = Number.isFinite(changeAmt);
+            if (!hasPct && !hasAmt) {
+                return { className: 'neutral', pctText: '--', amtText: '--', sign: '' };
+            }
+            const sign = hasPct && changePct >= 0 ? '+' : '';
             return {
-                className: changePct >= 0 ? 'change-up' : 'change-down',
-                pctText: `${sign}${changePct.toFixed(2)}%`,
-                amtText: `${sign}${changeAmt.toFixed(2)}`,
+                className: hasPct ? (changePct >= 0 ? 'change-up' : 'change-down') : 'neutral',
+                pctText: hasPct ? `${sign}${changePct.toFixed(2)}%` : '--',
+                amtText: hasAmt ? `${sign}${changeAmt.toFixed(2)}` : '--',
                 sign
             };
         }
@@ -2171,7 +3922,7 @@
             const isOutflow = trend.includes('流出') || (hasAmount && amount < 0);
             const className = isInflow ? 'inflow' : isOutflow ? 'outflow' : 'neutral';
             const shortLabel = isInflow ? '流入' : isOutflow ? '流出' : trend;
-            const amountText = hasAmount ? `${amount > 0 ? '+' : ''}${amount.toFixed(0)}万` : '-';
+            const amountText = hasAmount ? formatFundAmount(amount) : '-';
             const ratio = summary.latest_main_net_inflow_ratio;
             return {
                 className,
@@ -2190,6 +3941,12 @@
             return Math.max(0, Math.min(4, Math.trunc(safeNumber(value, 0))));
         }
 
+        function renderTemplate(element, html) {
+            const template = document.createElement('template');
+            template.innerHTML = html.trim();
+            element.replaceChildren(template.content.cloneNode(true));
+        }
+
         function safeJsString(value) {
             const json = JSON.stringify(String(value ?? '')).slice(1, -1);
             return json.replace(/'/g, "\\'").replace(/</g, "\\u003C").replace(/>/g, "\\u003E");
@@ -2198,21 +3955,6 @@
         function safeStockCode(value) {
             const match = String(value ?? '').match(/^[0-9A-Za-z._-]{1,32}$/);
             return match ? match[0] : '';
-        }
-
-        // 后端刷新行情时偶尔会短暂返回空列表。前端保持上一批有效数据，
-        // 等新数据完整到达后再整体替换，避免表格闪空。
-        function shouldPreserveVisibleAlerts(newAlerts) {
-            return Array.isArray(newAlerts) &&
-                   newAlerts.length === 0 &&
-                   allAlerts.length > 0;
-        }
-
-        function markRefreshPending() {
-            const lastUpdateEl = document.getElementById('lastUpdate');
-            if (lastUpdateEl) {
-                lastUpdateEl.textContent = `${new Date().toLocaleTimeString()}（刷新中，保留上次数据）`;
-            }
         }
 
         function applyHistoricalDataNotice(meta) {
@@ -2278,14 +4020,32 @@
         }
 
         function scheduleWebSocketReconnect() {
-            if (wsReconnectTimer !== null) {
+            if (wsReconnectTimer !== null || document.hidden) {
                 return;
             }
+            const exponentialDelay = Math.min(30000, 1000 * Math.pow(2, wsReconnectAttempt));
+            const delay = exponentialDelay + Math.floor(Math.random() * 1000);
+            wsReconnectAttempt += 1;
             wsReconnectTimer = setTimeout(() => {
                 wsReconnectTimer = null;
                 connectWebSocket();
-            }, 5000);
+            }, delay);
         }
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                if (wsReconnectTimer !== null) {
+                    clearTimeout(wsReconnectTimer);
+                    wsReconnectTimer = null;
+                }
+                return;
+            }
+            if (!ws || ws.readyState === WebSocket.CLOSED) {
+                scheduleWebSocketReconnect();
+                fetchAlerts();
+                fetchStatistics();
+            }
+        });
 
         // 初始化
         document.addEventListener('DOMContentLoaded', function() {
@@ -2309,11 +4069,11 @@
             loadMarketSummary();  // 加载大盘分析摘要
             installAppSwipeBackGesture();
 
-            // HTTP 轮询已移除，由 WebSocket 推送驱动实时更新
-            // 仅保留一个低频兆底定时器，防止 WebSocket 断开后数据完全停滞
-            setInterval(fetchStatistics, 120000);
-
-            maybeShowGuideModal();
+            // WebSocket 断开时仍低频补齐完整快照，避免只更新统计数字。
+            setInterval(function() {
+                fetchAlerts();
+                fetchStatistics();
+            }, 120000);
         });
 
         // 更新时钟
@@ -2367,39 +4127,63 @@
             return newAlerts;
         }
 
+        function requestSignal(controller) {
+            if (typeof AbortSignal.any === 'function' && typeof AbortSignal.timeout === 'function') {
+                return AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
+            }
+            const timer = setTimeout(() => controller.abort(), 15000);
+            controller.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+            return controller.signal;
+        }
+
         // 获取预警数据
         async function fetchAlerts() {
+            const requestId = ++alertsRequestId;
+            if (alertsAbortController) alertsAbortController.abort();
+            const controller = new AbortController();
+            alertsAbortController = controller;
             try {
-                const response = await fetch(runtime.apiUrl('/api/alerts?limit=200'), runtime.fetchOptions());
+                const response = await fetch(runtime.apiUrl('/api/alerts?limit=500'), runtime.fetchOptions({
+                    signal: requestSignal(controller)
+                }));
                 const data = await response.json();
+                const revision = Number(data.revision);
+                if (requestId !== alertsRequestId || controller.signal.aborted) return;
                 if (data.code === 0) {
+                    if (Number.isFinite(revision) && revision < alertRevision) return;
                     const newAlerts = Array.isArray(data.data) ? data.data : [];
 
-                    if (shouldPreserveVisibleAlerts(newAlerts)) {
-                        markRefreshPending();
-                        return;
-                    }
-
-                    // 检测新的高级别预警
-                    checkNewAlerts(newAlerts);
+                    checkNewAlerts(newAlerts, { silent: !alertBaselineReady });
 
                     allAlerts = mergeAIFields(newAlerts);
+                    if (Number.isFinite(revision)) alertRevision = revision;
                     updateCounts();
                     renderTable();
                     applyHistoricalDataNotice(data.meta || {});
                     updateLastUpdate(data.meta || {});
                 }
             } catch (error) {
-                console.error('获取预警数据失败:', error);
+                if (!['AbortError', 'TimeoutError'].includes(error.name)) {
+                    console.error('获取预警数据失败:', error);
+                }
             }
         }
 
         // 检测新预警
-        function checkNewAlerts(newAlerts) {
-            const newCodes = new Set(newAlerts.map(a => a.code));
-
+        function checkNewAlerts(newAlerts, options = {}) {
+            const nextStates = options.partial ? new Map(previousAlertStates) : new Map();
             newAlerts.forEach(alert => {
-                if (!previousAlertCodes.has(alert.code) && alert.level >= 3) {
+                const code = safeStockCode(alert.code);
+                if (!code) {
+                    return;
+                }
+                const level = safeLevel(alert.level);
+                const previousLevel = previousAlertStates.get(code);
+                const isNew = !previousAlertStates.has(code);
+                const hasEscalated = previousLevel !== undefined && level > previousLevel;
+                nextStates.set(code, level);
+
+                if (!options.silent && level >= 3 && (isNew || hasEscalated)) {
                     showToast(alert);
                     if (soundEnabled) {
                         playSound();
@@ -2407,7 +4191,8 @@
                 }
             });
 
-            previousAlertCodes = newCodes;
+            previousAlertStates = nextStates;
+            alertBaselineReady = true;
         }
 
         // 显示通知
@@ -2422,17 +4207,17 @@
             const level = safeLevel(alert.level);
             toast.className = `toast level-${level}`;
 
-            const emoji = ['', '🟢', '🟡', '🟠', '🔴'][level] || '';
+            const levelCode = `L${level}`;
             const levelText = ['', '关注', '预警', '紧急', '涨停'][level] || '';
 
-            toast.innerHTML = `
-                <div class="toast-icon">${emoji}</div>
+            renderTemplate(toast, `
+                <div class="toast-icon" aria-hidden="true">${levelCode}</div>
                 <div class="toast-content">
                     <div class="toast-title">${safeText(alert.name, '-')} ${safeText(levelText)}</div>
-                    <div class="toast-message">涨幅 ${safeFixed(alert.change_pct, 2)}% | 评分 ${safeFixed(alert.score, 1)}</div>
+                    <div class="toast-message">涨幅 ${formatNumeric(alert.change_pct, 2, '%')} | 评分 ${formatNumeric(alert.score, 1)}</div>
                 </div>
-                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
-            `;
+                <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="关闭通知">×</button>
+            `);
 
             container.appendChild(toast);
 
@@ -2462,7 +4247,9 @@
 
         function updateSoundButton() {
             const btn = document.getElementById('soundToggle');
-            btn.textContent = soundEnabled ? '🔔' : '🔕';
+            btn.querySelector('span').textContent = soundEnabled ? '声音' : '静音';
+            btn.setAttribute('aria-pressed', String(soundEnabled));
+            btn.setAttribute('aria-label', soundEnabled ? '关闭声音提醒' : '开启声音提醒');
             btn.classList.toggle('disabled', !soundEnabled);
         }
 
@@ -2473,7 +4260,9 @@
 
         function updateToastButton() {
             const btn = document.getElementById('toastToggle');
-            btn.textContent = toastEnabled ? '💬' : '🔇';
+            btn.querySelector('span').textContent = toastEnabled ? '通知' : '关闭';
+            btn.setAttribute('aria-pressed', String(toastEnabled));
+            btn.setAttribute('aria-label', toastEnabled ? '关闭弹窗通知' : '开启弹窗通知');
             btn.classList.toggle('disabled', !toastEnabled);
         }
 
@@ -2486,9 +4275,16 @@
 
         // 获取统计数据
         async function fetchStatistics() {
+            const requestId = ++statisticsRequestId;
+            if (statisticsAbortController) statisticsAbortController.abort();
+            const controller = new AbortController();
+            statisticsAbortController = controller;
             try {
-                const response = await fetch(runtime.apiUrl('/api/statistics'), runtime.fetchOptions());
+                const response = await fetch(runtime.apiUrl('/api/statistics'), runtime.fetchOptions({
+                    signal: requestSignal(controller)
+                }));
                 const data = await response.json();
+                if (requestId !== statisticsRequestId || controller.signal.aborted) return;
                 if (data.code === 0) {
                     document.getElementById('alertCount').textContent = data.data.current_alerts || 0;
                     document.getElementById('limitUpCount').textContent = data.data.limit_up_count || 0;
@@ -2496,91 +4292,98 @@
                     document.getElementById('wsConnections').textContent = data.data.ws_connections || 0;
                 }
 
-                const statusResponse = await fetch(runtime.apiUrl('/api/market/status'), runtime.fetchOptions());
+                const statusResponse = await fetch(runtime.apiUrl('/api/market/status'), runtime.fetchOptions({
+                    signal: requestSignal(controller)
+                }));
                 const statusData = await statusResponse.json();
+                if (requestId !== statisticsRequestId || controller.signal.aborted) return;
                 if (statusData.code === 0 && statusData.data) {
                     document.getElementById('stockCount').textContent = statusData.data.stock_count || '-';
                     applyHistoricalDataNotice(statusData.data);
                 }
             } catch (error) {
-                console.error('获取统计数据失败:', error);
+                if (!['AbortError', 'TimeoutError'].includes(error.name)) {
+                    console.error('获取统计数据失败:', error);
+                }
             }
         }
 
         // WebSocket连接
         function connectWebSocket() {
-            const websocketUrl = runtime.wsUrl('/api/ws');
-            ws = new WebSocket(websocketUrl);
+            const socket = new WebSocket(runtime.wsUrl('/api/ws'));
+            ws = socket;
+            alertRevision = -1;
 
-            ws.onopen = function() {
+            socket.onopen = function() {
+                if (ws !== socket) return;
                 if (wsReconnectTimer !== null) {
                     clearTimeout(wsReconnectTimer);
                     wsReconnectTimer = null;
                 }
+                wsReconnectAttempt = 0;
+                runtime.authenticateWebSocket(socket);
                 document.getElementById('connectionStatus').className = 'connection-status connected';
                 document.getElementById('statusText').textContent = '已连接';
+                fetchAlerts();
+                fetchStatistics();
             };
 
-            ws.onclose = function() {
+            socket.onclose = function() {
+                if (ws !== socket) return;
                 document.getElementById('connectionStatus').className = 'connection-status disconnected';
                 document.getElementById('statusText').textContent = '已断开';
                 scheduleWebSocketReconnect();
             };
 
-            ws.onerror = function() {
+            socket.onerror = function() {
+                if (ws !== socket) return;
                 document.getElementById('connectionStatus').className = 'connection-status disconnected';
                 document.getElementById('statusText').textContent = '连接异常';
                 try {
-                    ws.close();
+                    socket.close();
                 } catch (e) {
                     scheduleWebSocketReconnect();
                 }
             };
 
-            ws.onmessage = function(event) {
+            socket.onmessage = function(event) {
                 try {
                     const data = JSON.parse(event.data);
                     if (data.type === 'ping') {
-                        // 回复pong，防止被服务端心跳超时断开
-                        ws.send('pong');
+                        socket.send('pong');
                         return;
                     }
                     if (data.type === 'alerts' || data.type === 'init') {
-                        const newAlerts = Array.isArray(data.data) ? data.data : [];
-
-                        if (shouldPreserveVisibleAlerts(newAlerts)) {
-                            markRefreshPending();
-                            return;
+                        const revision = Number(data.revision ?? data.meta?.revision);
+                        if (Number.isFinite(revision)) {
+                            if (revision <= alertRevision) return;
+                            alertRevision = revision;
                         }
+                        const newAlerts = Array.isArray(data.data) ? data.data : [];
+                        const isPartial = data.update_kind === 'partial';
 
-                        // 检查是否是单个股票更新（AI评分更新）
-                        if (Array.isArray(newAlerts) && newAlerts.length === 1 && newAlerts[0].ai_score !== undefined) {
-                            // 单个股票AI评分更新
-                            const updatedAlert = newAlerts[0];
-                            const existingIndex = allAlerts.findIndex(a => a.code === updatedAlert.code);
-                            if (existingIndex >= 0) {
-                                // 只更新AI评分相关字段
-                                allAlerts[existingIndex].ai_score = updatedAlert.ai_score;
-                                allAlerts[existingIndex].ai_recommendation = updatedAlert.ai_recommendation;
-                                allAlerts[existingIndex].ai_analyzed_at = updatedAlert.ai_analyzed_at;
-                            }
+                        if (isPartial) {
+                            const updates = new Map(newAlerts.map(alert => [safeStockCode(alert.code), alert]));
+                            allAlerts = allAlerts.map(alert => {
+                                const update = updates.get(safeStockCode(alert.code));
+                                return update ? { ...alert, ...update } : alert;
+                            });
+                            updates.forEach((alert, code) => {
+                                if (!allAlerts.some(item => safeStockCode(item.code) === code)) {
+                                    allAlerts.push(alert);
+                                }
+                            });
+                            checkNewAlerts(newAlerts, { partial: true, silent: !alertBaselineReady });
                         } else {
-                            // 全部更新（新的预警数据），合并 AI 评分避免闪烁
-                            if (data.type !== 'init') {
-                                checkNewAlerts(newAlerts);
-                            }
+                            checkNewAlerts(newAlerts, { silent: data.type === 'init' && !alertBaselineReady });
                             allAlerts = mergeAIFields(newAlerts);
                         }
 
                         updateCounts();
                         renderTable();
-                        const hasBatchRefreshMeta = Array.isArray(newAlerts) && newAlerts.length > 1;
                         applyHistoricalDataNotice(data.meta || {});
-                        if (hasBatchRefreshMeta) {
-                            updateLastUpdate(data.meta || {});
-                        }
+                        updateLastUpdate(data.meta || {});
                     } else if (data.type === 'statistics') {
-                        // 服务端推送统计数据
                         const stats = data.data || {};
                         if (stats.current_alerts !== undefined)
                             document.getElementById('alertCount').textContent = stats.current_alerts;
@@ -2620,15 +4423,21 @@
         // 过滤级别
         function filterLevel(level, btn) {
             currentFilter = level;
-            document.querySelectorAll('.level-tab').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            document.querySelectorAll('.level-tab').forEach(b => {
+                const selected = b === btn;
+                b.classList.toggle('active', selected);
+                b.setAttribute('aria-pressed', String(selected));
+            });
             renderTable();
         }
 
         // 搜索
         function handleSearch() {
-            searchKeyword = document.getElementById('searchInput').value.toLowerCase();
-            renderTable();
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                searchKeyword = document.getElementById('searchInput').value.trim().toLowerCase();
+                renderTable();
+            }, 150);
         }
 
         // 排序
@@ -2655,13 +4464,14 @@
 
         // 格式化成交额
         function formatAmount(amount) {
-            if (!amount) return '-';
-            if (amount >= 100000000) {
-                return (amount / 100000000).toFixed(2) + '亿';
-            } else if (amount >= 10000) {
-                return (amount / 10000).toFixed(0) + '万';
+            const value = Number(amount);
+            if (isMissingValue(amount) || !Number.isFinite(value)) return '-';
+            if (value >= 100000000) {
+                return (value / 100000000).toFixed(2) + '亿';
+            } else if (value >= 10000) {
+                return (value / 10000).toFixed(0) + '万';
             }
-            return amount.toFixed(0);
+            return value.toFixed(0);
         }
 
         // 获取板块图标
@@ -2699,6 +4509,15 @@
         function renderTable() {
             const tbody = document.getElementById('alertTable');
             const cards = document.getElementById('alertCards');
+            const focusKey = document.activeElement && document.activeElement.dataset
+                ? document.activeElement.dataset.focusKey
+                : '';
+            const restoreFocus = () => {
+                if (!focusKey) return;
+                const target = Array.from(document.querySelectorAll('[data-focus-key]'))
+                    .find(element => element.dataset.focusKey === focusKey && element.getClientRects().length > 0);
+                if (target) target.focus({ preventScroll: true });
+            };
             let alerts = [...allAlerts];
 
             // 过滤级别
@@ -2708,10 +4527,14 @@
 
             // 搜索过滤
             if (searchKeyword) {
-                alerts = alerts.filter(a =>
-                    a.code.toLowerCase().includes(searchKeyword) ||
-                    a.name.toLowerCase().includes(searchKeyword)
-                );
+                alerts = alerts.filter(alert => {
+                    const sectorNames = Array.isArray(alert.hot_sector_names)
+                        ? alert.hot_sector_names.join(' ')
+                        : String(alert.hot_sector_names || '');
+                    return String(alert.code || '').toLowerCase().includes(searchKeyword) ||
+                        String(alert.name || '').toLowerCase().includes(searchKeyword) ||
+                        sectorNames.toLowerCase().includes(searchKeyword);
+                });
             }
 
             // 排序
@@ -2729,27 +4552,24 @@
 
             if (alerts.length === 0) {
                 const emptyMessage = searchKeyword ? '未找到匹配的股票' : (currentDataMeta.is_historical_data ? '上一交易日暂无预警信号' : '暂无预警信号');
-                tbody.innerHTML = `
+                renderTemplate(tbody, `
                     <tr>
-                        <td colspan="13" class="no-data">
-                            <span style="font-size: 3em;">📭</span><br><br>
-                            ${safeText(emptyMessage)}
-                        </td>
+                        <td colspan="13" class="no-data">${safeText(emptyMessage)}</td>
                     </tr>
-                `;
+                `);
                 if (cards) {
-                    cards.innerHTML = `<div class="mobile-empty-card"><div style="font-size: 2.4em; margin-bottom: 10px;">📭</div><div>${safeText(emptyMessage)}</div></div>`;
+                    renderTemplate(cards, `<div class="mobile-empty-card">${safeText(emptyMessage)}</div>`);
                 }
+                restoreFocus();
                 return;
             }
 
-            tbody.innerHTML = alerts.map((alert, index) => {
+            renderTemplate(tbody, alerts.map((alert, index) => {
                 const safeCode = safeStockCode(alert.code);
                 const safeName = safeText(alert.name, '-');
                 const rawLevel = safeLevel(alert.level);
                 const levelClass = `level-${rawLevel}`;
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
-                const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
                 const quoteChange = formatQuoteChange(alert);
                 const score = safePercentWidth(alert.score);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
@@ -2764,7 +4584,7 @@
                 const volumeClass = volumeRatio >= 3 ? 'high' : '';
                 const turnoverClass = turnoverRate >= 5 ? 'high' : '';
 
-                const alertTime = alert.alert_time ? new Date(alert.alert_time).toLocaleTimeString() : '-';
+                const alertTime = formatAlertTime(alert.alert_time);
 
                 const icon = getStockIcon(safeCode);
                 const isFavorite = favorites.includes(safeCode);
@@ -2792,16 +4612,19 @@
                         aiScoreDisplay = `<span style="${aiScoreClass}">${safeText(aiScore)}</span>`;
                     }
                 } else {
-                    aiScoreDisplay = '<span style="color: #666; font-size: 0.85em;">分析中</span>';
+                    aiScoreDisplay = '<span style="color: #b8c2d9; font-size: 0.85em;">分析中</span>';
                 }
 
                 return `
                     <tr>
                         <td>${index + 1}</td>
                         <td>
-                            <button class="favorite-btn ${isFavorite ? 'active' : ''}"
+                            <button type="button" class="favorite-btn ${isFavorite ? 'active' : ''}"
+                                    data-focus-key="table-favorite-${safeText(safeCode)}"
+                                    aria-label="${isFavorite ? '取消自选' : '添加自选'} ${safeName}"
+                                    aria-pressed="${isFavorite}"
                                     onclick="toggleFavorite('${safeJsString(safeCode)}')">
-                                ${isFavorite ? '⭐' : '☆'}
+                                <span aria-hidden="true">${isFavorite ? '⭐' : '☆'}</span>
                             </button>
                         </td>
                         <td>
@@ -2815,7 +4638,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="price ${changeClass}">¥${safeFixed(alert.price, 2)}</td>
+                        <td class="price ${changeClass}">${formatPrice(alert.price)}</td>
                         <td>
                             <div class="change-cell ${changeClass}">
                                 <span class="change-pct">${safeText(quoteChange.pctText)}</span>
@@ -2827,32 +4650,34 @@
                                 <div class="score-bar">
                                     <div class="score-fill" style="width: ${score}%; background: ${scoreColor};"></div>
                                 </div>
-                                <span class="score-value" style="color: ${scoreColor}">${score.toFixed(0)}</span>
+                                <span class="score-value" style="color: ${scoreColor}">${formatNumeric(alert.score, 0)}</span>
                             </div>
                         </td>
                         <td style="text-align:center;">${aiScoreDisplay}</td>
-                        <td><span class="level-badge ${levelClass}">${safeText(levelEmoji)} ${safeText(levelText)}</span></td>
+                        <td><span class="level-badge ${levelClass}">${safeText(levelText)}</span></td>
                         <td>
                             <div class="indicator">
-                                <span class="indicator-value ${volumeClass}">${volumeRatio.toFixed(2)}</span>
+                                <span class="indicator-value ${volumeClass}">${formatNumeric(alert.volume_ratio, 2)}</span>
                             </div>
                         </td>
                         <td>
                             <div class="indicator">
-                                <span class="indicator-value ${turnoverClass}">${turnoverRate.toFixed(2)}%</span>
+                                <span class="indicator-value ${turnoverClass}">${formatNumeric(alert.turnover_rate, 2, '%')}</span>
                             </div>
                         </td>
                         <td>${safeText(formatAmount(alert.amount))}</td>
                         <td>${safeText(alertTime)}</td>
                         <td>
-                            <button class="action-btn" onclick="showStockDetail('${safeJsString(safeCode)}')">
+                            <button type="button" class="action-btn" data-focus-key="table-detail-${safeText(safeCode)}"
+                                    aria-label="查看 ${safeName} 详情" onclick="showStockDetail('${safeJsString(safeCode)}')">
                                 详情
                             </button>
                         </td>
                     </tr>
                 `;
-            }).join('');
+            }).join(''));
             renderAlertCards(alerts);
+            restoreFocus();
         }
 
         function renderAlertCards(alerts) {
@@ -2861,13 +4686,12 @@
                 return;
             }
 
-            cards.innerHTML = alerts.map((alert, index) => {
+            renderTemplate(cards, alerts.map((alert, index) => {
                 const safeCode = safeStockCode(alert.code);
                 const safeName = safeText(alert.name, '-');
                 const rawLevel = safeLevel(alert.level);
                 const levelClass = `level-${rawLevel}`;
                 const levelText = ['', '关注', '预警', '紧急', '涨停'][rawLevel] || '';
-                const levelEmoji = ['', '🟢', '🟡', '🟠', '🔴'][rawLevel] || '';
                 const quoteChange = formatQuoteChange(alert);
                 const score = safeNumber(alert.score, 0);
                 const volumeRatio = safeNumber(alert.volume_ratio, 0);
@@ -2878,7 +4702,7 @@
                 const stockQuoteUrl = getStockQuoteUrl(safeCode);
                 const stockAnalysisUrl = getStockAnalysisUrl(safeCode);
                 const aiScore = alert.ai_score !== null && alert.ai_score !== undefined ? alert.ai_score : '分析中';
-                const alertTime = alert.alert_time ? new Date(alert.alert_time).toLocaleTimeString() : '-';
+                const alertTime = formatAlertTime(alert.alert_time);
                 const fundSummary = formatMainFundFlowSummary(alert.main_fund_flow_summary);
 
                 return `
@@ -2892,14 +4716,14 @@
                                 </div>
                             </div>
                             <div class="mobile-card-price ${changeClass}">
-                                ¥${safeFixed(alert.price, 2)}
+                                ${formatPrice(alert.price)}
                                 <div class="mobile-card-change">${safeText(quoteChange.pctText)}</div>
                             </div>
                         </div>
                         <div class="mobile-card-grid">
                             <div class="mobile-card-metric">
                                 <div class="label">评分</div>
-                                <div class="value">${score.toFixed(0)}</div>
+                                <div class="value">${formatNumeric(alert.score, 0)}</div>
                             </div>
                             <div class="mobile-card-metric">
                                 <div class="label">AI</div>
@@ -2911,11 +4735,11 @@
                             </div>
                             <div class="mobile-card-metric">
                                 <div class="label">量比</div>
-                                <div class="value">${volumeRatio.toFixed(2)}</div>
+                                <div class="value">${formatNumeric(alert.volume_ratio, 2)}</div>
                             </div>
                             <div class="mobile-card-metric">
                                 <div class="label">换手</div>
-                                <div class="value">${turnoverRate.toFixed(2)}%</div>
+                                <div class="value">${formatNumeric(alert.turnover_rate, 2, '%')}</div>
                             </div>
                             <div class="mobile-card-metric">
                                 <div class="label">成交额</div>
@@ -2924,27 +4748,35 @@
                         </div>
                         <div class="mobile-card-footer">
                             <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
-                                <span class="level-badge ${levelClass}">${safeText(levelEmoji)} ${safeText(levelText)}</span>
+                                <span class="level-badge ${levelClass}">${safeText(levelText)}</span>
                                 <span class="mobile-card-fund ${fundSummary.className}" title="${safeText(fundSummary.title)}">主力${safeText(fundSummary.shortLabel)} ${safeText(fundSummary.amountText)}</span>
                             </div>
                             <div class="mobile-card-actions">
-                                <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${safeJsString(safeCode)}')">${isFavorite ? '⭐' : '☆'}</button>
-                                <button class="mobile-card-action" onclick="showStockDetail('${safeJsString(safeCode)}')">详情</button>
+                                <button type="button" class="favorite-btn ${isFavorite ? 'active' : ''}"
+                                        data-focus-key="card-favorite-${safeText(safeCode)}"
+                                        aria-label="${isFavorite ? '取消自选' : '添加自选'} ${safeName}"
+                                        aria-pressed="${isFavorite}" onclick="toggleFavorite('${safeJsString(safeCode)}')"><span aria-hidden="true">${isFavorite ? '⭐' : '☆'}</span></button>
+                                <button type="button" class="mobile-card-action" data-focus-key="card-detail-${safeText(safeCode)}"
+                                        aria-label="查看 ${safeName} 详情" onclick="showStockDetail('${safeJsString(safeCode)}')">详情</button>
                             </div>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
+        }
+
+        function preferredScrollBehavior() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         }
 
         function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
         }
 
         function scrollToAlerts() {
             const target = document.querySelector('.filter-bar') || document.getElementById('alertCards');
             if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'start' });
             }
         }
 
@@ -2952,36 +4784,29 @@
 
         let currentStockCode = null;
         let currentStockName = null;
+        let aiScoreRequestId = 0;
+        let aiScoreAbortController = null;
 
         function openGuideModal() {
-            const hideGuide = localStorage.getItem(usageGuideStorageKey) === 'true';
-            document.getElementById('guideDontShowAgain').checked = hideGuide;
-            document.getElementById('guideModal').classList.add('active');
+            const dialog = document.getElementById('guideModal');
+            if (!dialog.open) {
+                dialog.showModal();
+            }
         }
 
         function closeGuideModal() {
-            const dontShowAgain = document.getElementById('guideDontShowAgain').checked;
-            if (dontShowAgain) {
-                localStorage.setItem(usageGuideStorageKey, 'true');
-            } else {
-                localStorage.removeItem(usageGuideStorageKey);
+            const dialog = document.getElementById('guideModal');
+            if (dialog.open) {
+                dialog.close();
             }
-            document.getElementById('guideModal').classList.remove('active');
-        }
-
-        function maybeShowGuideModal() {
-            if (localStorage.getItem(usageGuideStorageKey) === 'true') {
-                return;
-            }
-            openGuideModal();
         }
 
         function handleAppSwipeBack() {
-            if (document.getElementById('stockModal').classList.contains('active')) {
+            if (document.getElementById('stockModal').open) {
                 closeModal();
                 return true;
             }
-            if (document.getElementById('guideModal').classList.contains('active')) {
+            if (document.getElementById('guideModal').open) {
                 closeGuideModal();
                 return true;
             }
@@ -3048,69 +4873,85 @@
                 const quoteChange = formatQuoteChange(alert);
                 const changeClass = quoteChange.className;
 
-                document.getElementById('stockDetailHeader').innerHTML = `
+                renderTemplate(document.getElementById('stockDetailHeader'), `
                     <div class="stock-detail-info">
                         <h3>${safeText(rawName, '-')}</h3>
                         <div class="code">${safeText(safeCode, '-')}</div>
                     </div>
                     <div class="stock-detail-price">
-                        <div class="price ${changeClass}">¥${safeFixed(alert.price, 2)}</div>
+                        <div class="price ${changeClass}">${formatPrice(alert.price)}</div>
                         <div class="change ${changeClass}">${safeText(quoteChange.pctText)}</div>
                     </div>
-                `;
+                `);
             }
 
             // 加载系统已有的AI分析缓存结果
+            if (aiScoreAbortController) aiScoreAbortController.abort();
             loadCachedAIScore(safeCode);
 
             // 显示弹窗
-            document.getElementById('stockModal').classList.add('active');
+            const dialog = document.getElementById('stockModal');
+            if (!dialog.open) {
+                dialog.showModal();
+            }
         }
 
         // 关闭弹窗
         function closeModal() {
-            document.getElementById('stockModal').classList.remove('active');
-            currentStockCode = null;
-            currentStockName = null;
+            const dialog = document.getElementById('stockModal');
+            if (dialog.open) {
+                dialog.close();
+            }
         }
 
-        // 点击遮罩关闭
-        document.addEventListener('click', function(e) {
-            if (e.target.id === 'stockModal') {
-                closeModal();
-            }
-            if (e.target.id === 'guideModal') {
-                closeGuideModal();
-            }
+        document.getElementById('stockModal').addEventListener('close', function() {
+            aiScoreRequestId += 1;
+            if (aiScoreAbortController) aiScoreAbortController.abort();
+            currentStockCode = null;
+            currentStockName = null;
         });
 
-        // ESC键关闭弹窗
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                if (document.getElementById('guideModal').classList.contains('active')) {
-                    closeGuideModal();
-                } else if (document.getElementById('stockModal').classList.contains('active')) {
-                    closeModal();
-                }
-            }
-        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+                let pressedOutside = false;
+                const isOutside = event => {
+                    const rect = dialog.getBoundingClientRect();
+                    return event.clientX < rect.left || event.clientX > rect.right ||
+                        event.clientY < rect.top || event.clientY > rect.bottom;
+                };
+                dialog.addEventListener('pointerdown', event => {
+                    pressedOutside = isOutside(event);
+                });
+                dialog.addEventListener('pointerup', event => {
+                    if (pressedOutside && isOutside(event)) {
+                        dialog.close();
+                    }
+                    pressedOutside = false;
+                });
+            });
+        }
 
 
         // 加载缓存的AI分析结果
         async function loadCachedAIScore(code) {
+            const requestId = ++aiScoreRequestId;
+            const controller = new AbortController();
+            aiScoreAbortController = controller;
             // 先显示加载状态
-            document.getElementById('aiScoreResult').innerHTML = `
-                <div class="ai-loading">
+            renderTemplate(document.getElementById('aiScoreResult'), `
+                <div class="ai-loading" role="status" aria-label="正在加载分析">
                     <div class="spinner"></div>
                     <p>检查系统分析记录...</p>
                 </div>
-            `;
+            `);
 
             try {
-                const response = await fetch(runtime.apiUrl(`/api/ai/score/${safeStockCode(code)}`), runtime.fetchOptions());
+                const response = await fetch(runtime.apiUrl(`/api/ai/score/${safeStockCode(code)}`), runtime.fetchOptions({
+                    signal: requestSignal(controller)
+                }));
                 const data = await response.json();
 
-                if (code !== currentStockCode) {
+                if (requestId !== aiScoreRequestId || code !== currentStockCode || controller.signal.aborted) {
                     return;
                 }
 
@@ -3121,24 +4962,24 @@
                     showAIScore(result);
                 } else {
                     // 无缓存，显示清晰的提示状态
-                    document.getElementById('aiScoreResult').innerHTML = `
-                        <div style="text-align: center; padding: 30px 20px; color: #888;">
+                    renderTemplate(document.getElementById('aiScoreResult'), `
+                        <div style="text-align: center; padding: 30px 20px; color: #b8c2d9;">
                             <p style="font-size: 1.1em; margin-bottom: 10px;">该股票暂无分析缓存</p>
                             <p style="font-size: 0.9em;">系统将在交易时段自动更新分析结果</p>
                         </div>
-                    `;
+                    `);
                 }
             } catch (error) {
-                if (code !== currentStockCode) {
+                if (requestId !== aiScoreRequestId || code !== currentStockCode || ['AbortError', 'TimeoutError'].includes(error.name)) {
                     return;
                 }
                 // 出错显示友好的错误提示
-                document.getElementById('aiScoreResult').innerHTML = `
+                renderTemplate(document.getElementById('aiScoreResult'), `
                     <div style="text-align: center; padding: 30px 20px; color: #e74c3c;">
                         <p style="font-size: 1.1em; margin-bottom: 10px;">加载分析记录失败</p>
                         <p style="font-size: 0.9em;">请检查网络或稍后重试</p>
                     </div>
-                `;
+                `);
             }
         }
 
@@ -3241,10 +5082,10 @@
 
             const historicalNotice = buildDataNoticeHtml(data.historical_hint);
             const cacheMessage = data.is_cached
-                ? `<p style="text-align:center;color:#888;margin-top:20px;">${data.is_historical_data ? '📚 已加载最近一次缓存分析结果' : '📅 今日已分析，使用缓存结果'}</p>`
+                ? `<p style="text-align:center;color:#93a1b3;margin-top:20px;">${data.is_historical_data ? '已加载最近一次缓存分析结果' : '今日已分析，使用缓存结果'}</p>`
                 : '';
 
-            resultDiv.innerHTML = `
+            renderTemplate(resultDiv, `
                 ${historicalNotice}
                 <div class="ai-score-cards">
                     <!-- 综合评分 -->
@@ -3261,7 +5102,7 @@
 
                     <!-- 技术面 -->
                     <div class="ai-score-card">
-                        <div class="ai-score-card-title">📈 技术面</div>
+                        <div class="ai-score-card-title">技术面</div>
                         <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(technical.score || 0))}">
                             ${safeText(safePercentWidth(technical.score || 0))}分
                         </div>
@@ -3269,7 +5110,7 @@
 
                     <!-- 基本面 -->
                     <div class="ai-score-card">
-                        <div class="ai-score-card-title">💰 基本面</div>
+                        <div class="ai-score-card-title">基本面</div>
                         <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(fundamental.score || 0))}">
                             ${safeText(safePercentWidth(fundamental.score || 0))}分
                         </div>
@@ -3277,21 +5118,21 @@
 
                     <!-- 舆情面 -->
                     <div class="ai-score-card">
-                        <div class="ai-score-card-title">📰 舆情面</div>
+                        <div class="ai-score-card-title">舆情面</div>
                         <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(sentiment.score || 0))}">
                             ${safeText(safePercentWidth(sentiment.score || 0))}分
                         </div>
                     </div>
 
                     <div class="ai-score-card">
-                        <div class="ai-score-card-title">🏭 行业排名</div>
+                        <div class="ai-score-card-title">行业排名</div>
                         <div class="ai-detail-score-value ${getScoreClass(industryRankScore)}">
                             ${safeText(industryRankScore)}分
                         </div>
                     </div>
 
                     <div class="ai-score-card">
-                        <div class="ai-score-card-title">💎 主力资金</div>
+                        <div class="ai-score-card-title">主力资金</div>
                         <div class="ai-detail-score-value ${latestMainFundFlow['主力净流入'] >= 0 ? 'high' : 'low'}">
                             ${safeText(sourceMainFundFlow['主力趋势'] || '暂无')}
                         </div>
@@ -3303,7 +5144,7 @@
                     <!-- 技术面详细 -->
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
-                            <div class="ai-detail-score-title">📈 技术面分析</div>
+                            <div class="ai-detail-score-title">技术面分析</div>
                             <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(technical.score || 0))}">
                                 ${safeText(safePercentWidth(technical.score || 0))}分
                             </div>
@@ -3318,7 +5159,7 @@
                     <!-- 基本面详细 -->
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
-                            <div class="ai-detail-score-title">💰 基本面分析</div>
+                            <div class="ai-detail-score-title">基本面分析</div>
                             <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(fundamental.score || 0))}">
                                 ${safeText(safePercentWidth(fundamental.score || 0))}分
                             </div>
@@ -3332,7 +5173,7 @@
 
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
-                            <div class="ai-detail-score-title">🏭 行业排名分析</div>
+                            <div class="ai-detail-score-title">行业排名分析</div>
                             <div class="ai-detail-score-value ${getScoreClass(industryRankScore)}">
                                 ${safeText(industryRankScore)}分
                             </div>
@@ -3371,7 +5212,7 @@
 
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
-                            <div class="ai-detail-score-title">💎 主力资金流向</div>
+                            <div class="ai-detail-score-title">主力资金流向</div>
                             <div class="ai-detail-score-value ${latestMainFundFlow['主力净流入'] >= 0 ? 'high' : 'low'}">
                                 ${safeText(sourceMainFundFlow['主力趋势'] || '暂无')}
                             </div>
@@ -3419,7 +5260,7 @@
                     <!-- 舆情面详细 -->
                     <div class="ai-detail-score">
                         <div class="ai-detail-score-header">
-                            <div class="ai-detail-score-title">📰 舆情面分析</div>
+                            <div class="ai-detail-score-title">舆情面分析</div>
                             <div class="ai-detail-score-value ${getScoreClass(safePercentWidth(sentiment.score || 0))}">
                                 ${safeText(safePercentWidth(sentiment.score || 0))}分
                             </div>
@@ -3466,20 +5307,20 @@
                     </div>
                 </div>
 
-                ${Boolean(data.is_updating) ? '<p style="text-align:center;color:#f39c12;margin-top:20px;">🔄 正在生成最新分析，当前先显示历史结果...</p>' : ''}
+                ${Boolean(data.is_updating) ? '<p style="text-align:center;color:#e0a12b;margin-top:20px;">正在生成最新分析，当前先显示历史结果...</p>' : ''}
                 ${cacheMessage}
-            `;
+            `);
         }
 
         // 显示AI错误
         function showAIError(message) {
-            document.getElementById('aiScoreResult').innerHTML = `
+            renderTemplate(document.getElementById('aiScoreResult'), `
                 <div class="ai-error">
-                    <div class="icon">⚠️</div>
+                    <div class="icon" aria-hidden="true">!</div>
                     <h3>分析失败</h3>
                     <p>${safeText(message)}</p>
                 </div>
-            `;
+            `);
         }
 
         // ============ 大盘分析相关函数 ============
@@ -3524,12 +5365,12 @@
 
             const historicalNotice = buildDataNoticeHtml(data.historical_hint);
 
-            body.innerHTML = `
+            renderTemplate(body, `
                 ${historicalNotice}
                 <div class="market-summary">
                     <div class="market-item">
                         <div class="label">市场温度</div>
-                        <div class="value">${safeText(data.overall_score, '-')}分 🌡️</div>
+                        <div class="value">${safeText(data.overall_score, '-')} 分</div>
                     </div>
                     <div class="market-item">
                         <div class="label">短期趋势</div>
@@ -3540,36 +5381,36 @@
                         <div class="value" style="font-size: 0.9em;">${safeText(formatAnalysisTime(data.analyzed_at))}</div>
                     </div>
                 </div>
-                ${data.key_levels ? `<div class="market-advice" style="border-left-color: #48dbfb;">
-                    <div class="label" style="color: #48dbfb;">🎯 关键点位</div>
+                ${data.key_levels ? `<div class="market-advice">
+                    <div class="label">关键点位</div>
                     <div>${safeText(data.key_levels)}</div>
                 </div>` : ''}
-                ${data.future_outlook ? `<div class="market-advice" style="border-left-color: #a29bfe;">
-                    <div class="label" style="color: #a29bfe;">� 走势预判</div>
+                ${data.future_outlook ? `<div class="market-advice">
+                    <div class="label">走势预判</div>
                     <div>${safeText(data.future_outlook)}</div>
                 </div>` : ''}
                 <div class="market-advice">
-                    <div class="label">�💡 操作建议</div>
+                    <div class="label">操作建议</div>
                     <div>${safeText(data.strategy_advice, '暂无建议')}</div>
                 </div>
-                ${data.risk_alert ? `<div class="market-advice" style="border-left-color: #ff6b35; background: rgba(255,107,53,0.08);">
-                    <div class="label" style="color: #ff6b35;">⚠️ 风险提示</div>
+                ${data.risk_alert ? `<div class="market-advice">
+                    <div class="label">风险提示</div>
                     <div>${safeText(data.risk_alert)}</div>
                 </div>` : ''}
                 <div class="market-meta">
-                    <span>触发: ${safeText(triggerTypeText)}</span>
+                    <span>触发方式: ${safeText(triggerTypeText)}</span>
                 </div>
-            `;
+            `);
         }
 
         // 渲染空状态
         function renderMarketEmpty() {
             const body = document.getElementById('marketCardBody');
-            body.innerHTML = `
-                <div class="ai-loading">
+            renderTemplate(body, `
+                <div class="ai-loading" role="status" aria-label="正在加载分析">
                     <p>暂无大盘分析，系统将在交易时段自动分析</p>
                 </div>
-            `;
+            `);
         }
 
 
@@ -3580,12 +5421,10 @@
 
         // 格式化分析时间
         function formatAnalysisTime(timeStr) {
-            try {
-                const date = new Date(timeStr);
-                return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
-            } catch {
-                return safeText(timeStr, '-');
-            }
+            if (isMissingValue(timeStr)) return '-';
+            const date = new Date(timeStr);
+            if (!Number.isFinite(date.getTime())) return '-';
+            return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
         }
     </script>
 </body>

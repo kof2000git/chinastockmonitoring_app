@@ -49,25 +49,22 @@
         return merged;
     }
 
-    function appendQueryParam(url, key, value) {
-        if (!value) {
-            return url;
+    function wsUrl(path) {
+        if (wsBaseUrl) {
+            return joinBase(wsBaseUrl, path || "/api/ws");
         }
-        const separator = url.includes("?") ? "&" : "?";
-        return `${url}${separator}${encodeURIComponent(key)}=${encodeURIComponent(value)}`;
+        if (apiBaseUrl) {
+            return apiUrl(path || "/api/ws").replace(/^http/i, "ws");
+        }
+        const wsProtocol = window.location.protocol === "https:" ? "wss" : "ws";
+        return `${wsProtocol}://${window.location.host}${normalizePath(path || "/api/ws")}`;
     }
 
-    function wsUrl(path) {
-        let url;
-        if (wsBaseUrl) {
-            url = joinBase(wsBaseUrl, path || "/api/ws");
-        } else if (apiBaseUrl) {
-            url = apiUrl(path || "/api/ws").replace(/^http/i, "ws");
-        } else {
-            const wsProtocol = window.location.protocol === "https:" ? "wss" : "ws";
-            url = `${wsProtocol}://${window.location.host}${normalizePath(path || "/api/ws")}`;
+    function authenticateWebSocket(socket) {
+        if (!apiToken || socket.readyState !== WebSocket.OPEN) {
+            return;
         }
-        return appendQueryParam(url, "token", apiToken);
+        socket.send(JSON.stringify({ type: "auth", token: apiToken }));
     }
 
     function isNativeApp() {
@@ -112,8 +109,8 @@
         isFilePreview,
         apiBaseUrl,
         wsBaseUrl,
-        apiToken,
         authHeaders,
-        fetchOptions
+        fetchOptions,
+        authenticateWebSocket
     };
 })();
