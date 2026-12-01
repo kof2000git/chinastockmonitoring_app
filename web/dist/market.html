@@ -14,10 +14,10 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9eef6 100%);
             min-height: 100vh;
             min-height: 100dvh;
-            color: #fff;
+            color: #1b2534;
         }
 
         .skip-link {
@@ -52,7 +52,7 @@
         }
 
         :where(a, button, [tabindex]):focus-visible {
-            outline: 3px solid #9be7ff;
+            outline: 3px solid #0b7ea6;
             outline-offset: 3px;
         }
 
@@ -71,10 +71,10 @@
             align-items: center;
             margin-bottom: 10px;
             padding: 6px 12px;
-            border: 1px solid rgba(72,219,251,0.32);
+            border: 1px solid rgba(7,132,173,0.32);
             border-radius: 999px;
-            background: rgba(72,219,251,0.1);
-            color: #9be7ff;
+            background: rgba(7,132,173,0.1);
+            color: #0b7ea6;
             font-size: 0.82em;
             font-weight: 600;
             letter-spacing: 0.3px;
@@ -89,11 +89,11 @@
         }
 
         .back-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border: none;
             padding: 10px 20px;
             border-radius: 10px;
-            color: #fff;
+            color: #1b2534;
             cursor: pointer;
             font-size: 1em;
             transition: background-color 0.3s;
@@ -103,7 +103,7 @@
         }
 
         .back-btn:hover {
-            background: rgba(255,255,255,0.2);
+            background: rgba(15,23,42,0.16);
         }
 
         .header h1 {
@@ -116,7 +116,7 @@
             display: flex;
             gap: 15px;
             margin-bottom: 30px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(15,23,42,0.08);
             padding-bottom: 15px;
         }
 
@@ -125,7 +125,7 @@
             padding: 10px 25px;
             background: transparent;
             border: none;
-            color: #b8c2d9;
+            color: #5b6b80;
             cursor: pointer;
             font-size: 1em;
             border-radius: 8px;
@@ -133,12 +133,12 @@
         }
 
         .tab:hover {
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
         }
 
         .tab[aria-selected="true"] {
             background: rgba(102,126,234,0.3);
-            color: #fff;
+            color: #3730a3;
         }
 
         .tab[aria-selected="true"]::after {
@@ -147,7 +147,7 @@
             right: 12px;
             bottom: 2px;
             left: 12px;
-            border-bottom: 3px solid #9be7ff;
+            border-bottom: 3px solid #0b7ea6;
         }
 
         /* 分析记录卡片 */
@@ -157,7 +157,7 @@
         }
 
         .record-card {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             padding: 20px;
             transition: transform 0.3s;
@@ -165,7 +165,7 @@
 
         .record-card:hover {
             transform: translateY(-2px);
-            background: rgba(255,255,255,0.08);
+            background: rgba(15,23,42,0.06);
         }
 
         .record-header {
@@ -182,7 +182,7 @@
 
         .record-meta {
             font-size: 0.85em;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         .score-badge {
@@ -196,17 +196,17 @@
 
         .score-badge.high {
             background: rgba(231,76,60,0.3);
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .score-badge.medium {
             background: rgba(243,156,18,0.3);
-            color: #f39c12;
+            color: #b45309;
         }
 
         .score-badge.low {
             background: rgba(39,174,96,0.3);
-            color: #27ae60;
+            color: #167c42;
         }
 
         .record-summary {
@@ -225,7 +225,7 @@
 
         .summary-label {
             font-size: 0.8em;
-            color: #b8c2d9;
+            color: #5b6b80;
             margin-bottom: 5px;
         }
 
@@ -236,7 +236,7 @@
 
         .advice-box {
             background: rgba(102,126,234,0.1);
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #4f46e5;
             border-radius: 5px;
             padding: 15px;
             margin-bottom: 15px;
@@ -244,19 +244,19 @@
 
         .advice-label {
             font-weight: 600;
-            color: #667eea;
+            color: #4f46e5;
             margin-bottom: 8px;
         }
 
         .detail-section {
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(15,23,42,0.08);
         }
 
         .detail-section h5 {
             margin-bottom: 10px;
-            color: #48dbfb;
+            color: #0784ad;
         }
 
         .detail-text {
@@ -266,11 +266,11 @@
         }
 
         .expand-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border: none;
             padding: 8px 16px;
             border-radius: 8px;
-            color: #fff;
+            color: #1b2534;
             cursor: pointer;
             font-size: 0.9em;
             margin-top: 10px;
@@ -278,21 +278,21 @@
         }
 
         .expand-btn:hover {
-            background: rgba(255,255,255,0.2);
+            background: rgba(15,23,42,0.16);
         }
 
         /* 加载状态 */
         .loading {
             text-align: center;
             padding: 60px;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         .loading .spinner {
             width: 50px;
             height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: #667eea;
+            border: 3px solid rgba(15,23,42,0.08);
+            border-top-color: #4f46e5;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto 20px;
@@ -306,7 +306,7 @@
         .empty {
             text-align: center;
             padding: 60px;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 错误状态 */
@@ -316,7 +316,7 @@
             border-radius: 15px;
             padding: 40px;
             text-align: center;
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .data-notice {
@@ -326,7 +326,7 @@
             border-radius: 12px;
             background: rgba(243,156,18,0.12);
             border: 1px solid rgba(243,156,18,0.35);
-            color: #ffd79a;
+            color: #9a5b00;
             line-height: 1.6;
         }
 
@@ -350,7 +350,7 @@
 
         @media (max-width: 768px) {
             body {
-                background: #10182f;
+                background: #f2f5f9;
             }
 
             .container {
@@ -427,21 +427,21 @@
             }
         }
         :root {
-            --bg: #0b0f14;
-            --surface: #11171f;
-            --surface-raised: #161d26;
-            --surface-hover: #1b2430;
-            --border: #2e3a49;
-            --border-strong: #56657a;
-            --text: #e5edf5;
-            --muted: #93a1b3;
-            --subtle: #748298;
-            --accent: #4c8dff;
-            --accent-soft: rgba(76, 141, 255, 0.12);
-            --up: #ef5b67;
-            --down: #22b889;
-            --warning: #e0a12b;
-            color-scheme: dark;
+            --bg: #f2f5f9;
+            --surface: #ffffff;
+            --surface-raised: #ffffff;
+            --surface-hover: #eef2f7;
+            --border: #dbe2ec;
+            --border-strong: #b6c2d2;
+            --text: #1b2534;
+            --muted: #5a6a80;
+            --subtle: #8593a6;
+            --accent: #1c64d9;
+            --accent-soft: rgba(28, 100, 217, 0.10);
+            --up: #d0342c;
+            --down: #0f7c4f;
+            --warning: #b45309;
+            color-scheme: light;
         }
 
         html {
@@ -788,7 +788,7 @@
             border: 1px solid rgba(224, 161, 43, 0.35);
             border-radius: 4px;
             background: rgba(224, 161, 43, 0.08);
-            color: #e8bd69;
+            color: #96660a;
             font-size: 12px;
             line-height: 1.6;
         }
@@ -962,6 +962,10 @@
             </div>
         </main>
     </div>
+
+    <footer class="container" style="color: var(--subtle); font-size: 12px; padding-top: 8px; padding-bottom: 28px;">
+        <a href="/stats.html" style="color: var(--subtle)">访问统计</a>
+    </footer>
 
     <div id="announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 

@@ -31,8 +31,8 @@
             z-index: 3000;
             padding: 10px 14px;
             border-radius: 8px;
-            background: #48dbfb;
-            color: #101828;
+            background: var(--accent);
+            color: #ffffff;
             font-weight: 700;
             transform: translateY(-150%);
         }
@@ -42,16 +42,16 @@
         }
 
         :where(a, button, input, select, [tabindex]):focus-visible {
-            outline: 3px solid #48dbfb;
+            outline: 3px solid #0784ad;
             outline-offset: 3px;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9eef6 100%);
             min-height: 100vh;
             min-height: 100dvh;
-            color: #fff;
+            color: #1b2534;
         }
 
         .container {
@@ -65,10 +65,10 @@
             align-items: center;
             margin-bottom: 10px;
             padding: 6px 12px;
-            border: 1px solid rgba(72,219,251,0.32);
+            border: 1px solid rgba(7,132,173,0.32);
             border-radius: 999px;
-            background: rgba(72,219,251,0.1);
-            color: #9be7ff;
+            background: rgba(7,132,173,0.1);
+            color: #0b7ea6;
             font-size: 0.82em;
             font-weight: 600;
             letter-spacing: 0.3px;
@@ -80,20 +80,20 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(15,23,42,0.08);
             margin-bottom: 20px;
         }
 
         .header-left h1 {
             font-size: 1.8em;
-            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+            background: linear-gradient(90deg, #ff6b6b, #a16207, #0784ad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .header-left .subtitle {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.9em;
             margin-top: 5px;
         }
@@ -106,7 +106,7 @@
 
         /* 市场时间 */
         .market-time {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             padding: 10px 20px;
             border-radius: 10px;
             text-align: center;
@@ -115,7 +115,7 @@
         .market-time .time {
             font-size: 1.5em;
             font-weight: bold;
-            color: #48dbfb;
+            color: #0784ad;
         }
 
         .market-time .status {
@@ -124,27 +124,27 @@
         }
 
         .market-time .status.trading {
-            color: #27ae60;
+            color: #167c42;
         }
 
         .market-time .status.closed {
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         /* 声音和通知开关 */
         .toggle-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border: none;
             padding: 10px 15px;
             border-radius: 10px;
-            color: #fff;
+            color: #1b2534;
             cursor: pointer;
             font-size: 1.2em;
             transition: all 0.3s;
         }
 
         .toggle-btn:hover {
-            background: rgba(255,255,255,0.2);
+            background: rgba(15,23,42,0.16);
         }
 
         .toggle-btn.disabled {
@@ -158,19 +158,19 @@
             gap: 6px;
             padding: 10px 16px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #27ae60, #48dbfb);
+            background: linear-gradient(135deg, #167c42, #0784ad);
             color: #07111f;
             text-decoration: none;
             font-size: 0.95em;
             font-weight: 800;
             white-space: nowrap;
-            box-shadow: 0 8px 22px rgba(72, 219, 251, 0.22);
+            box-shadow: 0 8px 22px rgba(7,132,173, 0.22);
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .apk-download-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 26px rgba(72, 219, 251, 0.34);
+            box-shadow: 0 10px 26px rgba(7,132,173, 0.34);
         }
 
         /* 状态卡片 */
@@ -182,7 +182,7 @@
         }
 
         .status-card {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             padding: 20px;
             text-align: center;
@@ -204,13 +204,13 @@
         }
 
         .status-card .label {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.85em;
             margin-top: 5px;
         }
 
         .status-card .sub-label {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.75em;
             margin-top: 4px;
             line-height: 1.4;
@@ -221,15 +221,15 @@
             border: 1px solid rgba(231,76,60,0.3);
         }
 
-        .status-card .value.up { color: #e74c3c; }
-        .status-card .value.info { color: #48dbfb; }
-        .status-card .value.success { color: #27ae60; }
-        .status-card .value.warning { color: #ffd700; }
-        .status-card .value.urgent { color: #ff2d55; }
+        .status-card .value.up { color: #d0342c; }
+        .status-card .value.info { color: #0784ad; }
+        .status-card .value.success { color: #167c42; }
+        .status-card .value.warning { color: #a16207; }
+        .status-card .value.urgent { color: #cf1f45; }
 
         /* 大盘分析卡片 */
         .market-analysis-card {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 20px;
@@ -274,7 +274,7 @@
         }
 
         .market-item .label {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.85em;
             margin-bottom: 5px;
         }
@@ -284,15 +284,15 @@
             font-weight: bold;
         }
 
-        .market-item .value.trend-up { color: #e74c3c; }
-        .market-item .value.trend-down { color: #27ae60; }
-        .market-item .value.trend-neutral { color: #f39c12; }
+        .market-item .value.trend-up { color: #d0342c; }
+        .market-item .value.trend-down { color: #167c42; }
+        .market-item .value.trend-neutral { color: #b45309; }
 
         .market-advice {
             margin-top: 15px;
             padding: 15px;
             background: rgba(102,126,234,0.1);
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #4f46e5;
             border-radius: 5px;
             font-size: 0.95em;
             line-height: 1.5;
@@ -301,7 +301,7 @@
         .market-advice .label {
             font-weight: 600;
             margin-bottom: 5px;
-            color: #667eea;
+            color: #4f46e5;
         }
 
         .market-meta {
@@ -310,9 +310,9 @@
             align-items: center;
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(15,23,42,0.08);
             font-size: 0.85em;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 搜索和过滤栏 */
@@ -335,17 +335,17 @@
             padding: 12px 15px 12px 45px;
             border: none;
             border-radius: 10px;
-            background: rgba(255,255,255,0.1);
-            color: #fff;
+            background: rgba(15,23,42,0.08);
+            color: #1b2534;
             font-size: 1em;
         }
 
         .search-box input::placeholder {
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         .search-box input:focus {
-            background: rgba(255,255,255,0.15);
+            background: rgba(15,23,42,0.12);
         }
 
         .search-box::before {
@@ -383,11 +383,11 @@
             font-size: 0.85em;
         }
 
-        .level-tab.all { background: #4a4a5a; color: #fff; }
-        .level-tab.level-1 { background: rgba(39,174,96,0.8); color: #fff; }
-        .level-tab.level-2 { background: rgba(243,156,18,0.8); color: #fff; }
-        .level-tab.level-3 { background: rgba(255,45,85,0.8); color: #fff; }
-        .level-tab.level-4 { background: rgba(231,76,60,0.8); color: #fff; }
+        .level-tab.all { background: rgba(15,23,42,0.08); color: #1b2534; }
+        .level-tab.level-1 { background: rgba(15,124,79,0.14); color: #0f7c4f; }
+        .level-tab.level-2 { background: rgba(180,83,9,0.14); color: #b45309; }
+        .level-tab.level-3 { background: rgba(188,81,7,0.14); color: #bc5107; }
+        .level-tab.level-4 { background: rgba(208,52,44,0.14); color: #d0342c; }
 
         .level-tab:hover, .level-tab.active {
             transform: scale(1.05);
@@ -398,21 +398,21 @@
         .sort-select {
             padding: 10px 15px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.1);
-            color: #fff;
+            background: rgba(15,23,42,0.08);
+            color: #1b2534;
             border: none;
             cursor: pointer;
             font-size: 0.9em;
         }
 
         .sort-select option {
-            background: #1a1a2e;
-            color: #fff;
+            background: #ffffff;
+            color: #1b2534;
         }
 
         /* 表格容器 */
         .table-container {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             overflow: hidden;
         }
@@ -430,7 +430,7 @@
             padding: 12px 16px;
             text-align: left;
             font-weight: 600;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 表格 */
@@ -446,7 +446,7 @@
             padding: 14px 10px;
             text-align: center;
             font-weight: 600;
-            color: #48dbfb;
+            color: #0784ad;
             font-size: 0.85em;
             text-transform: uppercase;
             letter-spacing: 0;
@@ -470,7 +470,7 @@
 
         td {
             padding: 12px 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(15,23,42,0.04);
             white-space: nowrap;
             text-align: center;
             overflow: hidden;
@@ -478,7 +478,7 @@
         }
 
         tr:hover {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
         }
 
         tr.new-alert {
@@ -487,7 +487,7 @@
 
         @keyframes newRow {
             from {
-                background: rgba(72, 219, 251, 0.3);
+                background: rgba(7,132,173, 0.3);
             }
             to {
                 background: transparent;
@@ -518,10 +518,10 @@
             font-size: 0.8em;
         }
 
-        .stock-icon.sh { background: linear-gradient(135deg, #667eea, #764ba2); }
-        .stock-icon.sz { background: linear-gradient(135deg, #f093fb, #f5576c); }
-        .stock-icon.cy { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-        .stock-icon.kc { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .stock-icon.sh { background: rgba(79,70,229,0.12); }
+        .stock-icon.sz { background: rgba(7,132,173,0.12); }
+        .stock-icon.cy { background: rgba(15,124,79,0.12); }
+        .stock-icon.kc { background: rgba(180,83,9,0.12); }
 
         .stock-name {
             font-weight: 600;
@@ -535,12 +535,12 @@
         }
 
         .stock-link:hover {
-            color: #48dbfb;
+            color: #0784ad;
             text-decoration: underline;
         }
 
         .stock-code {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.8em;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -553,8 +553,8 @@
             text-align: right;
         }
 
-        .change-up { color: #e74c3c; }
-        .change-down { color: #27ae60; }
+        .change-up { color: #d0342c; }
+        .change-down { color: #167c42; }
 
         .change-cell {
             display: flex;
@@ -568,7 +568,7 @@
 
         .change-amt {
             font-size: 0.8em;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 预警级别 */
@@ -584,10 +584,10 @@
             min-width: 70px;
         }
 
-        .level-badge.level-1 { background: rgba(39,174,96,0.8); }
-        .level-badge.level-2 { background: rgba(243,156,18,0.8); }
-        .level-badge.level-3 { background: rgba(255,45,85,0.8); }
-        .level-badge.level-4 { background: rgba(231,76,60,0.8); animation: pulse 1s infinite; }
+        .level-badge.level-1 { background: rgba(15,124,79,0.14); }
+        .level-badge.level-2 { background: rgba(180,83,9,0.14); }
+        .level-badge.level-3 { background: rgba(188,81,7,0.14); }
+        .level-badge.level-4 { background: rgba(208,52,44,0.14); animation: pulse 1s infinite; }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231,76,60,0.4); }
@@ -605,7 +605,7 @@
         .score-bar {
             width: 60px;
             height: 6px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border-radius: 3px;
             overflow: hidden;
         }
@@ -633,35 +633,35 @@
         }
 
         .indicator-value.high {
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .indicator-label {
             font-size: 0.75em;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 操作按钮 */
         .action-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border: none;
             padding: 6px 12px;
             border-radius: 5px;
-            color: #fff;
+            color: #1b2534;
             cursor: pointer;
             font-size: 0.85em;
             transition: all 0.3s;
         }
 
         .action-btn:hover {
-            background: rgba(72,219,251,0.3);
+            background: rgba(7,132,173,0.3);
         }
 
         /* 无数据提示 */
         .no-data {
             text-align: center;
             padding: 60px;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         /* 底部信息 */
@@ -670,14 +670,14 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.85em;
             flex-wrap: wrap;
             gap: 10px;
         }
 
         .footer .time {
-            color: #48dbfb;
+            color: #0784ad;
         }
 
         .mobile-alert-list {
@@ -685,8 +685,8 @@
         }
 
         .mobile-alert-card {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #ffffff;
+            border: 1px solid rgba(15,23,42,0.06);
             border-radius: 8px;
             padding: 8px;
             box-shadow: 0 6px 16px rgba(0,0,0,0.12);
@@ -713,7 +713,7 @@
         }
 
         .mobile-card-code {
-            color: #9aa4bf;
+            color: #66748c;
             font-size: 0.72em;
             margin-top: 1px;
         }
@@ -766,8 +766,8 @@
             font-weight: 700;
             padding: 3px 7px;
             border-radius: 999px;
-            background: rgba(255,255,255,0.08);
-            color: #9aa4bf;
+            background: rgba(15,23,42,0.06);
+            color: #66748c;
         }
 
         .mobile-card-fund.inflow {
@@ -776,7 +776,7 @@
         }
 
         .mobile-card-fund.outflow {
-            color: #2ecc71;
+            color: #15803d;
             background: rgba(46,204,113,0.14);
         }
 
@@ -796,8 +796,8 @@
             border: none;
             border-radius: 999px;
             padding: 5px 8px;
-            background: rgba(72,219,251,0.18);
-            color: #fff;
+            background: rgba(7,132,173,0.18);
+            color: #075e78;
             font-weight: 600;
             font-size: 0.78em;
         }
@@ -805,8 +805,8 @@
         .mobile-empty-card {
             text-align: center;
             padding: 34px 20px;
-            color: #9aa4bf;
-            background: rgba(255,255,255,0.05);
+            color: #66748c;
+            background: rgba(15,23,42,0.04);
             border-radius: 18px;
         }
 
@@ -826,12 +826,12 @@
 
         .connection-status.connected {
             background: rgba(39, 174, 96, 0.2);
-            color: #27ae60;
+            color: #167c42;
         }
 
         .connection-status.disconnected {
             background: rgba(231, 76, 60, 0.2);
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .status-dot {
@@ -841,12 +841,12 @@
         }
 
         .connected .status-dot {
-            background: #27ae60;
+            background: #167c42;
             animation: blink 2s infinite;
         }
 
         .disconnected .status-dot {
-            background: #e74c3c;
+            background: #d0342c;
         }
 
         @keyframes blink {
@@ -877,10 +877,10 @@
         }
 
         .toast.level-3 {
-            border-left: 4px solid #ff2d55;
+            border-left: 4px solid #cf1f45;
         }
         .toast.level-4 {
-            border-left: 4px solid #e74c3c;
+            border-left: 4px solid #d0342c;
         }
 
         @keyframes slideIn {
@@ -908,14 +908,14 @@
 
         .toast-message {
             font-size: 0.85em;
-            color: #b8c2d9;
+            color: #5b6b80;
             margin-top: 3px;
         }
 
         .toast-close {
             background: none;
             border: none;
-            color: #b8c2d9;
+            color: #5b6b80;
             cursor: pointer;
             font-size: 1.2em;
         }
@@ -935,7 +935,7 @@
         }
 
         .favorite-btn.active {
-            color: #feca57;
+            color: #a16207;
         }
 
         /* 弹窗样式 */
@@ -962,7 +962,7 @@
         }
 
         .modal {
-            background: linear-gradient(135deg, #1e1e30 0%, #16213e 100%);
+            background: #ffffff;
             border-radius: 20px;
             max-width: 900px;
             width: 100%;
@@ -990,7 +990,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 25px 30px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(15,23,42,0.08);
         }
 
         .modal-header h2 {
@@ -1001,7 +1001,7 @@
         .modal-close {
             background: none;
             border: none;
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 2em;
             cursor: pointer;
             padding: 0;
@@ -1015,8 +1015,8 @@
         }
 
         .modal-close:hover {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
+            background: rgba(15,23,42,0.08);
+            color: #1b2534;
         }
 
         .modal-body {
@@ -1041,8 +1041,8 @@
         }
 
         .guide-section {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(15,23,42,0.04);
+            border: 1px solid rgba(15,23,42,0.06);
             border-radius: 14px;
             padding: 18px 20px;
         }
@@ -1050,7 +1050,7 @@
         .guide-section h3 {
             margin: 0 0 10px 0;
             font-size: 1.05em;
-            color: #48dbfb;
+            color: #0784ad;
         }
 
         .guide-section p {
@@ -1096,11 +1096,11 @@
         }
 
         .guide-btn-primary {
-            background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
+            background: var(--accent);
         }
 
         .guide-btn-secondary {
-            background: rgba(255,255,255,0.12);
+            background: rgba(15,23,42,0.06);
         }
 
         .data-notice {
@@ -1110,7 +1110,7 @@
             border-radius: 12px;
             background: rgba(243,156,18,0.12);
             border: 1px solid rgba(243,156,18,0.35);
-            color: #ffd79a;
+            color: #9a5b00;
             line-height: 1.6;
         }
 
@@ -1131,7 +1131,7 @@
             align-items: center;
             margin-bottom: 25px;
             padding: 20px;
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
         }
 
@@ -1141,7 +1141,7 @@
         }
 
         .stock-detail-info .code {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 1em;
         }
 
@@ -1186,7 +1186,7 @@
         }
 
         .ai-score-card {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             padding: 20px;
             transition: transform 0.3s;
@@ -1197,13 +1197,13 @@
         }
 
         .ai-score-card.overall {
-            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
-            border: 1px solid rgba(102,126,234,0.3);
+            background: var(--accent-soft);
+            border: 1px solid rgba(28,100,217,0.25);
         }
 
         .ai-score-card-title {
             font-size: 0.9em;
-            color: #b8c2d9;
+            color: #5b6b80;
             margin-bottom: 15px;
         }
 
@@ -1226,15 +1226,15 @@
         }
 
         .ai-score-circle.high {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            background: linear-gradient(135deg, #d0342c, #b03028);
         }
 
         .ai-score-circle.medium {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
+            background: linear-gradient(135deg, #b45309, #9a4d08);
         }
 
         .ai-score-circle.low {
-            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            background: linear-gradient(135deg, #167c42, #15803d);
         }
 
         .ai-score-circle .score {
@@ -1254,22 +1254,22 @@
 
         .ai-recommendation.buy {
             background: rgba(231,76,60,0.3);
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .ai-recommendation.hold {
             background: rgba(243,156,18,0.3);
-            color: #f39c12;
+            color: #b45309;
         }
 
         .ai-recommendation.sell {
             background: rgba(39,174,96,0.3);
-            color: #27ae60;
+            color: #167c42;
         }
 
         /* 分项评分 */
         .ai-detail-score {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15,23,42,0.04);
             border-radius: 15px;
             padding: 20px;
             margin-top: 15px;
@@ -1294,13 +1294,13 @@
             font-weight: bold;
         }
 
-        .ai-detail-score-value.high { color: #e74c3c; }
-        .ai-detail-score-value.medium { color: #f39c12; }
-        .ai-detail-score-value.low { color: #27ae60; }
+        .ai-detail-score-value.high { color: #d0342c; }
+        .ai-detail-score-value.medium { color: #b45309; }
+        .ai-detail-score-value.low { color: #167c42; }
 
         .ai-progress-bar {
             height: 8px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.08);
             border-radius: 4px;
             overflow: hidden;
             margin-bottom: 15px;
@@ -1312,9 +1312,9 @@
             transition: width 0.5s;
         }
 
-        .ai-progress-fill.high { background: linear-gradient(90deg, #e74c3c, #c0392b); }
-        .ai-progress-fill.medium { background: linear-gradient(90deg, #f39c12, #e67e22); }
-        .ai-progress-fill.low { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+        .ai-progress-fill.high { background: linear-gradient(90deg, #d0342c, #b03028); }
+        .ai-progress-fill.medium { background: linear-gradient(90deg, #b45309, #9a4d08); }
+        .ai-progress-fill.low { background: linear-gradient(90deg, #167c42, #15803d); }
 
         .ai-analysis-text {
             color: #aaa;
@@ -1323,8 +1323,8 @@
         }
 
         .ai-source-summary {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #ffffff;
+            border: 1px solid rgba(15,23,42,0.06);
             border-radius: 12px;
             padding: 16px;
             margin-top: 15px;
@@ -1338,13 +1338,13 @@
         }
 
         .ai-source-item {
-            background: rgba(0,0,0,0.18);
+            background: rgba(15,23,42,0.05);
             border-radius: 10px;
             padding: 12px;
         }
 
         .ai-source-item .label {
-            color: #b8c2d9;
+            color: #5b6b80;
             font-size: 0.85em;
             margin-bottom: 6px;
         }
@@ -1352,7 +1352,7 @@
         .ai-source-item .value {
             font-size: 1.1em;
             font-weight: 600;
-            color: #fff;
+            color: #1b2534;
         }
 
         .ai-source-list {
@@ -1360,7 +1360,7 @@
         }
 
         .ai-source-list-title {
-            color: #48dbfb;
+            color: #0784ad;
             font-size: 0.9em;
             margin-bottom: 6px;
         }
@@ -1384,14 +1384,14 @@
         .ai-loading {
             text-align: center;
             padding: 40px;
-            color: #b8c2d9;
+            color: #5b6b80;
         }
 
         .ai-loading .spinner {
             width: 50px;
             height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: #667eea;
+            border: 3px solid rgba(15,23,42,0.08);
+            border-top-color: #4f46e5;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto 20px;
@@ -1404,7 +1404,7 @@
             border-radius: 15px;
             padding: 30px;
             text-align: center;
-            color: #e74c3c;
+            color: #d0342c;
         }
 
         .ai-error .icon {
@@ -1415,7 +1415,7 @@
         /* 响应式 */
         @media (max-width: 768px) {
             body {
-                background: #10182f;
+                background: #f2f5f9;
                 padding-bottom: calc(76px + env(safe-area-inset-bottom));
             }
 
@@ -1804,7 +1804,7 @@
                 gap: 4px;
                 padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
                 background: rgba(14,20,39,0.96);
-                border-top: 1px solid rgba(255,255,255,0.1);
+                border-top: 1px solid rgba(15,23,42,0.08);
                 backdrop-filter: blur(14px);
             }
 
@@ -1813,7 +1813,7 @@
                 border-radius: 14px;
                 padding: 8px 4px;
                 background: transparent;
-                color: #9aa4bf;
+                color: #66748c;
                 font-size: 0.78em;
                 display: flex;
                 flex-direction: column;
@@ -1822,8 +1822,8 @@
             }
 
             .mobile-bottom-nav button.active {
-                background: rgba(72,219,251,0.14);
-                color: #48dbfb;
+                background: rgba(7,132,173,0.14);
+                color: #0784ad;
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -1855,21 +1855,21 @@
             }
         }
         :root {
-            --bg: #0b0f14;
-            --surface: #11171f;
-            --surface-raised: #161d26;
-            --surface-hover: #1b2430;
-            --border: #2e3a49;
-            --border-strong: #56657a;
-            --text: #e5edf5;
-            --muted: #93a1b3;
-            --subtle: #748298;
-            --accent: #4c8dff;
-            --accent-soft: rgba(76, 141, 255, 0.12);
-            --up: #ef5b67;
-            --down: #22b889;
-            --warning: #e0a12b;
-            color-scheme: dark;
+            --bg: #f2f5f9;
+            --surface: #ffffff;
+            --surface-raised: #ffffff;
+            --surface-hover: #eef2f7;
+            --border: #dbe2ec;
+            --border-strong: #b6c2d2;
+            --text: #1b2534;
+            --muted: #5a6a80;
+            --subtle: #8593a6;
+            --accent: #1c64d9;
+            --accent-soft: rgba(28, 100, 217, 0.10);
+            --up: #d0342c;
+            --down: #0f7c4f;
+            --warning: #b45309;
+            color-scheme: light;
         }
 
         html {
@@ -2361,7 +2361,7 @@
         .level-tab.all::before { display: none; }
         .level-tab.level-1 { color: var(--down); }
         .level-tab.level-2 { color: var(--warning); }
-        .level-tab.level-3 { color: #f07c4f; }
+        .level-tab.level-3 { color: #bc5107; }
         .level-tab.level-4 { color: var(--up); }
 
         .level-tab:hover,
@@ -2378,14 +2378,14 @@
 
         .level-tab.level-1.active::before { background: var(--down); }
         .level-tab.level-2.active::before { background: var(--warning); }
-        .level-tab.level-3.active::before { background: #f07c4f; }
+        .level-tab.level-3.active::before { background: #bc5107; }
         .level-tab.level-4.active::before { background: var(--up); }
 
         .level-tab .count {
             min-width: 20px;
             padding: 1px 5px;
             border-radius: 3px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(15,23,42,0.05);
             color: inherit;
             font-size: 10px;
             text-align: center;
@@ -2554,7 +2554,7 @@
 
         .level-badge.level-1 { color: var(--down); }
         .level-badge.level-2 { color: var(--warning); }
-        .level-badge.level-3 { color: #f07c4f; }
+        .level-badge.level-3 { color: #bc5107; }
         .level-badge.level-4 { color: var(--up); }
 
         .score-cell {
@@ -2611,7 +2611,7 @@
             border: 1px solid rgba(224, 161, 43, 0.35);
             border-radius: 4px;
             background: rgba(224, 161, 43, 0.08);
-            color: #e8bd69;
+            color: #96660a;
             font-size: 12px;
         }
 
@@ -2975,12 +2975,15 @@
         }
 
         .toast-container {
+            top: auto;
             right: 18px;
             bottom: 18px;
             width: min(340px, calc(100% - 28px));
+            pointer-events: none;
         }
 
         .toast {
+            pointer-events: auto;
             border: 1px solid var(--border-strong);
             border-radius: 6px;
             background: var(--surface-raised);
@@ -3015,7 +3018,7 @@
             color: var(--muted);
         }
 
-        .toast.level-3 .toast-icon { border-color: #f07c4f; color: #f07c4f; }
+        .toast.level-3 .toast-icon { border-color: #bc5107; color: #bc5107; }
         .toast.level-4 .toast-icon { border-color: var(--up); color: var(--up); }
 
         .mobile-bottom-nav {
@@ -3482,6 +3485,70 @@
                 transition: none;
             }
         }
+    
+        /* 应用内更新提示条（仅 App 内嵌版出现） */
+        .update-banner {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: var(--surface-raised);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            box-shadow: 0 12px 36px rgba(3, 6, 10, 0.25);
+            padding: 12px 14px;
+        }
+
+        .update-banner .update-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .update-banner .update-desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .update-banner .update-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .update-banner .update-btn {
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--muted);
+        }
+
+        .update-banner .update-btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        @media (min-width: 769px) {
+            .update-banner {
+                left: auto;
+                right: 18px;
+                bottom: 18px;
+                width: min(420px, calc(100% - 36px));
+            }
+        }
     </style>
 </head>
 <body>
@@ -3515,10 +3582,10 @@
                     </button>
                     <button type="button" class="guide-trigger" onclick="openGuideModal()" title="使用说明">使用说明</button>
                     <a class="apk-download-btn"
-                       href="https://github.com/kof2000git/chinastockmonitoring_app/releases/download/v1.0.9/ChinaStockMonitor-v1.0.9.apk"
+                       href="https://github.com/kof2000git/chinastockmonitoring_app/releases"
                        target="_blank"
                        rel="noopener noreferrer"
-                       title="下载安卓客户端 APK">下载安卓客户端</a>
+                       title="前往 GitHub Releases 下载最新 APK">下载安卓客户端</a>
                     <div class="connection-status disconnected" id="connectionStatus">
                         <span class="status-dot"></span>
                         <span id="statusText">连接中</span>
@@ -3659,7 +3726,8 @@
             <span id="apiAlertsLink" style="color:var(--accent)">API 接口已受保护</span>
         </div>
         <div>
-            &copy; 2024 A股涨停监控系统 v1.0
+            &copy; 2024 A股涨停监控系统 v1.0 |
+            <a href="/stats.html" style="color:var(--muted)">访问统计</a>
         </div>
     </footer>
 
@@ -3745,6 +3813,7 @@
                     </div>
                     <div class="guide-section guide-note">
                         <p>股市有风险，投资需谨慎。第三方行情、舆情和资金流接口可能延迟或失败。QQ交流群：163918022</p>
+                        <p>安卓客户端为开源项目，可在<a href="/download.html" style="color:var(--accent)">客户端下载页</a>获取最新 APK，源码与历史版本见 <a href="https://github.com/kof2000git/chinastockmonitoring_app/releases" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub Releases</a>。</p>
                     </div>
                     <div class="guide-footer">
                         <div class="guide-actions">
@@ -3771,6 +3840,7 @@
 
     <script src="app-config.js?v=20261126-commercial-ui"></script>
     <script src="app-runtime.js?v=20261126-commercial-ui"></script>
+    <script src="app-version.js?v=1011"></script>
     <script>
         let allAlerts = [];
         let currentFilter = null;
@@ -4577,9 +4647,9 @@
 
                 const changeClass = quoteChange.className;
 
-                let scoreColor = '#27ae60';
-                if (score >= 70) scoreColor = '#e74c3c';
-                else if (score >= 50) scoreColor = '#f39c12';
+                let scoreColor = '#167c42';
+                if (score >= 70) scoreColor = '#d0342c';
+                else if (score >= 50) scoreColor = '#b45309';
 
                 const volumeClass = volumeRatio >= 3 ? 'high' : '';
                 const turnoverClass = turnoverRate >= 5 ? 'high' : '';
@@ -4602,17 +4672,17 @@
                 if (alert.ai_score !== null && alert.ai_score !== undefined) {
                     const aiScore = safeNumber(alert.ai_score, 0);
                     if (aiScore >= 70) {
-                        aiScoreClass = 'color: #e74c3c;';
+                        aiScoreClass = 'color: #d0342c;';
                         aiScoreDisplay = `<span style="${aiScoreClass} font-weight:bold;">${safeText(aiScore)}</span>`;
                     } else if (aiScore >= 50) {
-                        aiScoreClass = 'color: #f39c12;';
+                        aiScoreClass = 'color: #b45309;';
                         aiScoreDisplay = `<span style="${aiScoreClass}">${safeText(aiScore)}</span>`;
                     } else {
-                        aiScoreClass = 'color: #27ae60;';
+                        aiScoreClass = 'color: #167c42;';
                         aiScoreDisplay = `<span style="${aiScoreClass}">${safeText(aiScore)}</span>`;
                     }
                 } else {
-                    aiScoreDisplay = '<span style="color: #b8c2d9; font-size: 0.85em;">分析中</span>';
+                    aiScoreDisplay = '<span style="color: #5b6b80; font-size: 0.85em;">分析中</span>';
                 }
 
                 return `
@@ -4963,7 +5033,7 @@
                 } else {
                     // 无缓存，显示清晰的提示状态
                     renderTemplate(document.getElementById('aiScoreResult'), `
-                        <div style="text-align: center; padding: 30px 20px; color: #b8c2d9;">
+                        <div style="text-align: center; padding: 30px 20px; color: #5b6b80;">
                             <p style="font-size: 1.1em; margin-bottom: 10px;">该股票暂无分析缓存</p>
                             <p style="font-size: 0.9em;">系统将在交易时段自动更新分析结果</p>
                         </div>
@@ -4975,7 +5045,7 @@
                 }
                 // 出错显示友好的错误提示
                 renderTemplate(document.getElementById('aiScoreResult'), `
-                    <div style="text-align: center; padding: 30px 20px; color: #e74c3c;">
+                    <div style="text-align: center; padding: 30px 20px; color: #d0342c;">
                         <p style="font-size: 1.1em; margin-bottom: 10px;">加载分析记录失败</p>
                         <p style="font-size: 0.9em;">请检查网络或稍后重试</p>
                     </div>
@@ -5082,7 +5152,7 @@
 
             const historicalNotice = buildDataNoticeHtml(data.historical_hint);
             const cacheMessage = data.is_cached
-                ? `<p style="text-align:center;color:#93a1b3;margin-top:20px;">${data.is_historical_data ? '已加载最近一次缓存分析结果' : '今日已分析，使用缓存结果'}</p>`
+                ? `<p style="text-align:center;color:#5a6a80;margin-top:20px;">${data.is_historical_data ? '已加载最近一次缓存分析结果' : '今日已分析，使用缓存结果'}</p>`
                 : '';
 
             renderTemplate(resultDiv, `
@@ -5307,7 +5377,7 @@
                     </div>
                 </div>
 
-                ${Boolean(data.is_updating) ? '<p style="text-align:center;color:#e0a12b;margin-top:20px;">正在生成最新分析，当前先显示历史结果...</p>' : ''}
+                ${Boolean(data.is_updating) ? '<p style="text-align:center;color:#b45309;margin-top:20px;">正在生成最新分析，当前先显示历史结果...</p>' : ''}
                 ${cacheMessage}
             `);
         }
@@ -5426,6 +5496,66 @@
             if (!Number.isFinite(date.getTime())) return '-';
             return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
         }
+    </script>
+
+    <div class="update-banner hidden" id="updateBanner">
+        <div class="update-text">
+            <div class="update-title">新版本 v<span id="updateVerName"></span> 可用</div>
+            <div class="update-desc" id="updateDesc"></div>
+        </div>
+        <div class="update-actions">
+            <button type="button" class="update-btn" onclick="dismissAppUpdate()">忽略</button>
+            <a class="update-btn primary" id="updateLink" href="#" target="_blank" rel="noopener noreferrer">前往更新</a>
+        </div>
+    </div>
+
+    <script>
+        // 应用内更新检查：读取服务器版本清单，发现新版本时显示提示条
+        (function () {
+            const BUILD = window.STOCK_MONITOR_APP_BUILD;
+            if (!BUILD || !window.StockMonitorRuntime) return;
+            const DISMISS_KEY = 'app_update_dismissed_code';
+            let remoteCode = 0;
+
+            function showBanner(manifest) {
+                remoteCode = Number(manifest.versionCode || 0);
+                document.getElementById('updateVerName').textContent = manifest.versionName || '';
+                const lines = Array.isArray(manifest.changelog) ? manifest.changelog : [];
+                document.getElementById('updateDesc').textContent = lines[0] || '新版本已发布，建议尽快更新';
+                document.getElementById('updateLink').href = runtime.apiUrl(manifest.apkUrl);
+                document.getElementById('updateBanner').classList.remove('hidden');
+            }
+
+            window.dismissAppUpdate = function () {
+                try {
+                    if (remoteCode) {
+                        localStorage.setItem(DISMISS_KEY, String(remoteCode));
+                    }
+                } catch {}
+                document.getElementById('updateBanner').classList.add('hidden');
+            };
+
+            async function checkAppUpdate() {
+                try {
+                    const res = await fetch(runtime.apiUrl('/downloads/app-update.json'), { cache: 'no-store' });
+                    if (!res.ok) return;
+                    const manifest = await res.json();
+                    const remote = Number(manifest && manifest.versionCode || 0);
+                    const current = Number(BUILD.versionCode || 0);
+                    if (!remote || remote <= current) return;
+                    let dismissed = 0;
+                    try { dismissed = Number(localStorage.getItem(DISMISS_KEY) || 0); } catch {}
+                    if (dismissed === remote) return;
+                    showBanner(manifest);
+                } catch {}
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkAppUpdate, { once: true });
+            } else {
+                checkAppUpdate();
+            }
+        })();
     </script>
 </body>
 </html>
