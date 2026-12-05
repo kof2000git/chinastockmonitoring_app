@@ -5537,7 +5537,7 @@
 
             async function checkAppUpdate() {
                 try {
-                    const res = await fetch(runtime.apiUrl('/downloads/app-update.json'), { cache: 'no-store' });
+                    const res = await fetch(runtime.apiUrl('/downloads/app-update.json'), runtime.fetchOptions({ cache: 'no-store' }));
                     if (!res.ok) return;
                     const manifest = await res.json();
                     const remote = Number(manifest && manifest.versionCode || 0);
